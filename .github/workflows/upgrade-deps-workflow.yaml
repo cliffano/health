@@ -1,0 +1,23 @@
+---
+name: Upgrade Dependencies
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.STUDIO_GITHUB_TOKEN }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+      - run: make deps
+      - run: npm exec --no -- bob updep build
+      - uses: cliffano/save-changes-action@6544a7118505e9b97c5b0d4a811a6f2a31f2a12e # v2.1.0
+        with:
+          message: "Upgrade dependencies to latest"
+          branch: 'upgrade-deps/${{ github.run_id }}'
+          create_pull_request: 'true'
+          github_token: ${{ secrets.STUDIO_GITHUB_TOKEN }}

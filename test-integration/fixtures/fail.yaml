@@ -1,0 +1,11 @@
+# Fails offline: nothing replies on the discard port, but a response is expected.
+checks:
+  - name: udp discard port replies
+    protocol: udp
+    request:
+      host: 127.0.0.1
+      port: 9
+      send: ping
+      timeout: 300
+    expect:
+      responded: true

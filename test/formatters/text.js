@@ -1,70 +1,82 @@
-var buster = require('buster-node'),
-  Result = require('../../lib/result'),
-  text = require('../../lib/formatters/text'),
-  referee = require('referee'),
-  assert = referee.assert;
+"use strict";
+import nodeUtil from "util";
 
-buster.testCase('text - format', {
-  setUp: function () {
-    this.mock({});
-  },
-  'should format text properly when desc exists': function () {
-    var result = new Result();
-    result.setUri('http://somehost');
-    result.setDescription('somedesc');
-    result.setDuration(20);
-    result.success();
+import referee from "@sinonjs/referee";
+import sinon from "sinon";
 
-    var out = text.format([ result ]);
-    assert.equals(out, [
-      'success - http://somehost - 20ms'
+import text from "../../lib/formatters/text.js";
+import fixtures from "../fixtures/reports.js";
+const assert = referee.assert;
+
+describe("text - format", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should list every status, failure, warning and summary when reports are mixed", function () {
+    const output = text.format(fixtures.reports(), { colour: false });
+    assert.equals(
+      output,
+      [
+        "web.yaml",
+        "  ✓ api up (12ms)",
+        "  ! status page (8ms)",
+        "      warning: no expectations, only verifies that the request succeeds",
+        "  ✗ maintenance <up> (5ms)",
+        "      status: expected 200, got 503",
+        '      body: expected string to contain "ok"',
+        "infra.yaml",
+        "  ✗ db port",
+        "      check failed: connect ECONNREFUSED",
+        "missing.yaml",
+        "  ✗ could not run file: ENOENT & <gone>",
+        "empty.yaml",
+        "",
+        "1 passed, 1 warning, 1 failed, 2 errors",
+      ].join("\n"),
+    );
+  });
+
+  it("should include full captured result when verbose is true", function () {
+    const output = text.format(
+      [
+        {
+          file: "a.yaml",
+          error: null,
+          results: [fixtures.result("pass", { result: { status: 200 } })],
+        },
+      ],
+      { verbose: true, colour: false },
+    );
+    assert.equals(
+      output,
+      [
+        "a.yaml",
+        "  ✓ pass check",
+        "      {",
+        '        "status": 200',
+        "      }",
+        "",
+        "1 passed, 0 warnings, 0 failed, 0 errors",
+      ].join("\n"),
+    );
+  });
+
+  it("should apply status colours when colour is enabled by default", function () {
+    const styleText = sinon
+      .stub(nodeUtil, "styleText")
+      .callsFake((format, value) => `<${format}>${value}`);
+    const output = text.format([
+      {
+        file: "a.yaml",
+        error: null,
+        results: [fixtures.result("pass"), fixtures.result("warning")],
+      },
     ]);
-  },
-  'should format text properly when name exists': function () {
-    var result = new Result();
-    result.setUri('http://somehost');
-    result.setName('someapp');
-    result.setDuration(20);
-    result.success();
-
-    var out = text.format([ result ]);
-    assert.equals(out, [
-      'success - someapp - http://somehost - 20ms'
-    ]);
-  },
-  'should exclude name and desc from text when they do not exist': function () {
-    var result = new Result();
-    result.setUri('http://somehost');
-    result.setDuration(20);
-    result.success();
-
-    var out = text.format([ result ]);
-    assert.equals(out, [
-      'success - http://somehost - 20ms'
-    ]);
-  },
-  'should format multiple texts properly': function () {
-    var result1 = new Result();
-    var result2 = new Result();
-
-    result1.setUri('http://somehost1');
-    result1.setName('someapp1');
-    result1.addSuccess('somedesc1');
-    result1.setDuration(20);
-    result1.success();
-
-    result2.setUri('http://somehost2');
-    result2.setName('someapp2');
-    result2.addFailure('somedesc2');
-    result2.setDuration(20);
-    result2.fail();
-
-    var out = text.format([ result1, result2 ]);
-    assert.equals(out, [
-      'success - someapp1 - http://somehost1 - 20ms',
-      ' * somedesc1',
-      'fail - someapp2 - http://somehost2 - 20ms',
-      ' * somedesc2'
-    ]);
-  }
+    assert.isTrue(output.includes("<green>✓ pass check"));
+    assert.isTrue(output.includes("<yellow>! <yellow>warning check"));
+    assert.isTrue(output.includes("<dim>(12ms)"));
+    assert.isTrue(output.includes("<yellow>1 passed, 1 warning"));
+    assert.isTrue(styleText.called);
+  });
 });

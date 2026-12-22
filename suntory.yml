@@ -1,0 +1,15 @@
+---
+package_name: health
+author: Cliffano Subagio
+generator:
+  component: node-cli
+  inputs:
+    project_id: health
+    project_name: Health
+    project_desc: Verify networking protocol responses against YAML expectation files
+    author_name: Cliffano Subagio
+    author_email: cliffano@gmail.com
+    author_url: https://github.com/cliffano
+    github_id: cliffano
+    github_repo: health
+    github_token_prefix: STUDIO

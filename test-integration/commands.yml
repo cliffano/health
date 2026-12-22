@@ -1,0 +1,79 @@
+- fixtures:
+    - test-integration/fixtures/pass.yaml
+    - test-integration/fixtures/warning.yaml
+    - test-integration/fixtures/fail.yaml
+    - test-integration/fixtures/error.yaml
+    - test-integration/fixtures/no-checks.yaml
+
+- params:
+    health: ../../../../../bin/health.js
+
+- description: Command help should display help information
+  command: "{health} --help"
+  exitcode: 0
+  output: "Usage: health"
+
+- description: Command init should create a sample expectation file
+  command: "{health} init"
+  exitcode: 0
+  output: "Creating sample expectation file: health.yaml"
+
+- description: Command check should exit 0 when all checks pass
+  command: "{health} check pass.yaml"
+  exitcode: 0
+  output: "1 passed, 0 warnings, 0 failed, 0 errors"
+
+- description: Command check should exit 0 and show warning when a check has no expectations
+  command: "{health} check warning.yaml"
+  exitcode: 0
+  output: "warning: no expectations, only verifies that the request succeeds"
+
+- description: Command check should exit 1 and show failure when an expectation does not match
+  command: "{health} check fail.yaml"
+  exitcode: 1
+  output: "responded: expected true, got false"
+
+- description: Command check should exit 1 and show error when a check cannot run
+  command: "{health} check error.yaml"
+  exitcode: 1
+  output: "check failed: connect ECONNREFUSED"
+
+- description: Command check should report every file when multiple files are specified
+  command: "{health} check pass.yaml warning.yaml fail.yaml error.yaml"
+  exitcode: 1
+  output: "1 passed, 1 warning, 1 failed, 1 error"
+
+- description: Command check should display captured result when verbose
+  command: "{health} check --verbose pass.yaml"
+  exitcode: 0
+  output: '"responded": false'
+
+- description: Command check should exit 1 when file does not exist
+  command: "{health} check missing.yaml"
+  exitcode: 1
+  output: "could not run file"
+
+- description: Command check should exit 1 when file has no checks array
+  command: "{health} check no-checks.yaml"
+  exitcode: 1
+  output: 'Expectation file must have a top-level "checks" array'
+
+- description: Command check should write JSON report to stdout when format is json
+  command: "{health} check --format json pass.yaml warning.yaml"
+  exitcode: 0
+  output: '"status": "warning"'
+
+- description: Command check should write JUnit report to stdout when format is junit
+  command: "{health} check --format junit pass.yaml fail.yaml"
+  exitcode: 1
+  output: '<testsuites name="health" tests="2" failures="1" errors="0" skipped="0"'
+
+- description: Command check should write HTML report to output file when format is html
+  command: "{health} check --format html --output report.html pass.yaml error.yaml; grep -c 'class=\"check error\"' report.html"
+  exitcode: 0
+  output: "1"
+
+- description: Command check should exit 1 when format is unknown
+  command: "{health} check --format xml pass.yaml"
+  exitcode: 1
+  output: 'Unknown format "xml" \(supported: text, json, junit, html\)'

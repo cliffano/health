@@ -1,0 +1,9 @@
+# Warns offline: the check runs fine, but has no expectations to verify.
+checks:
+  - name: udp discard port without expectations
+    protocol: udp
+    request:
+      host: 127.0.0.1
+      port: 9
+      send: ping
+      timeout: 300
