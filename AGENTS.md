@@ -34,11 +34,15 @@ project/
 ├── bin/                      # CLI entry points
 │   └── <project>.js
 ├── conf/                     # Configuration files (commands.json, etc.)
+├── docs/                     # Extra documentation beyond README.md (Markdown)
+│   └── *.md
 ├── examples/                 # Example configs and usage
 │   └── *.sh
 ├── lib/                      # Main module source files
 │   ├── <module>.js
 │   └── ...
+├── screenshots/              # Images referenced by README.md and docs/
+│   └── *.png
 ├── test/                     # Unit tests
 │   ├── <module>.js
 │   └── ...
@@ -718,7 +722,11 @@ All tests must pass before merging.
 
 ## Documentation
 
-- Documentation is generated with JSDoc via `make doc`
+- `README.md` is the entry point: overview, installation, usage, and links to extra documents
+- Extra documents beyond `README.md` live under `docs/` as Markdown files, e.g. `docs/conf-<topic>.md`, and are linked from `README.md`
+- Screenshots and other images live under `screenshots/`, never under `docs/`, and are referenced with relative paths, e.g. `![HTML report](screenshots/report-html.png)` from `README.md` or `../screenshots/report-html.png` from `docs/`
+- All Markdown files must pass `make lint` (markdownlint via `mdl`)
+- API documentation is generated with JSDoc via `make doc`
 - Generated outputs live under `.bob/`
 
 Common generated subdirectories under `.bob/`:

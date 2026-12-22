@@ -10,7 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add http, https, http2, tcp, udp, dns, tls, websocket (ws), and ntp checkers built on Node.js core modules
 - Add expectation matcher with partial deep matching and `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$contains`, `$matches`, `$exists`, `$in`, `$length`, `$type`, `$not` operators
 - Add `Health#check`, `Health#checkFile`, and `Health#checkFiles` API
-- Add `health check [--verbose] [file ...]` command, exit code 1 when any check fails
+- Add `health check [--format <format>] [--output <file>] [--verbose] [file ...]` command, exit code 1 when any check fails or errors
+- Add pass, warning, fail, and error check statuses, with a warning when a check has no expectations
+- Add text, json, junit, and html report formats
 - Add example expectation file per protocol
 - Add configuration reference doc per protocol under `docs/`
 - Add test-integration suite exercising the `health` CLI
@@ -30,7 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - Remove JSON setup file and URI based resource definitions, superseded by YAML expectation files
 - Remove file and mongodb checkers
-- Remove cli, html, and text result formatters
+- Remove cli, html, and text result formatters of the JSON setup file, superseded by the new report formats
 - Remove result caching (`ttl`), resource groups, and `lenient` status
 - Remove i18n locales
 

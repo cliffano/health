@@ -1,10 +1,11 @@
-# Fails offline: nothing listens on TCP port 1, so the connection is refused.
+# Fails offline: nothing replies on the discard port, but a response is expected.
 checks:
-  - name: tcp port 1 refuses connection
-    protocol: tcp
+  - name: udp discard port replies
+    protocol: udp
     request:
       host: 127.0.0.1
-      port: 1
-      timeout: 500
+      port: 9
+      send: ping
+      timeout: 300
     expect:
-      connected: true
+      responded: true

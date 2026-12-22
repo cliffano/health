@@ -56,7 +56,15 @@ Without any file argument, `health check` uses `health.yaml` in the current dire
 health init
 ```
 
-The exit code is `0` when every check passes and `1` otherwise, so it can be used directly as a CI step or a cron job. Show help guide:
+Generate a report in another format, to stdout or to a file, see [Reports](#reports) for every format:
+
+```bash
+health check --format json health.yaml | jq .summary
+health check --format junit --output junit.xml health.yaml
+health check --format html --output report.html health.yaml
+```
+
+The exit code is `1` when any check failed or errored and `0` otherwise, warnings included, so it can be used directly as a CI step or a cron job. Show help guide:
 
 ```bash
 health --help
@@ -78,7 +86,7 @@ health.check(
     expect: { status: 200 },
   },
   function (err, result) {
-    // result: { name, protocol, ok, failures: [{ path, message }], result }
+    // result: { name, protocol, status, ok, failures, warnings, result }
   },
 );
 
@@ -91,7 +99,177 @@ health.checkFiles(["http.yaml", "dns.yaml"], function (err, reports) {
 });
 ```
 
-A protocol failure such as a refused connection or a timeout is reported as a failed result with an `error` message, not as a callback error. The callback error is only used when a check can't be run at all, e.g. unknown protocol, invalid YAML, or a file without a `checks` array.
+A protocol failure such as a refused connection or a timeout is reported as a result with `error` status and message, not as a callback error. The callback error is only used when a check can't be run at all, e.g. unknown protocol, invalid YAML, or a file without a `checks` array.
+
+## Reports
+
+Every check gets one of four statuses:
+
+| Status | Colour | Meaning | Exit code |
+|--------|--------|---------|-----------|
+| `pass` | green | Every expectation matched | `0` |
+| `warning` | yellow | Nothing failed, but nothing conclusive was verified either, e.g. a check without expectations, or a run without any check | `0` |
+| `fail` | red | At least one expectation did not match | `1` |
+| `error` | red | The check could not run, e.g. connection refused, timeout, or an unreadable expectation file | `1` |
+
+The exit code is `1` when any check failed or errored, and `0` otherwise, warnings included.
+
+`health check` report options:
+
+| Option | Description | Default |
+|--------|-------------|---------|
+| `-f, --format <format>` | Report format: `text`, `json`, `junit`, or `html` | `text` |
+| `-o, --output <file>` | Write the report to a file instead of stdout, a one-line summary is still printed to stdout | stdout |
+| `-v, --verbose` | Include each check's full captured result, `text` format only | off |
+
+### Text
+
+The default format, meant to be read in a terminal. Passed checks are green, warnings yellow, failures and errors red. Colours are only used when writing to a terminal, they are left out when the output is piped, written with `--output`, or when the `NO_COLOR` environment variable is set.
+
+```text
+pass.yaml
+  ✓ udp discard port stays silent (304ms)
+warning.yaml
+  ! udp discard port without expectations (304ms)
+      warning: no expectations, only verifies that the request succeeds
+fail.yaml
+  ✗ udp discard port replies (306ms)
+      responded: expected true, got false
+error.yaml
+  ✗ tcp port 1 refuses connection
+      check failed: connect ECONNREFUSED 127.0.0.1:1
+
+1 passed, 1 warning, 1 failed, 1 error
+```
+
+### JSON
+
+Machine readable, for scripts and dashboards. It includes the full captured result of every check, the same fields as listed in the [configuration reference](#configuration-reference).
+
+```bash
+health check --format json health.yaml | jq '.summary'
+health check --format json health.yaml | jq '.files[].results[] | select(.status != "pass") | .name'
+```
+
+```json
+{
+  "generatedAt": "2026-11-23T23:51:21.943Z",
+  "summary": {
+    "files": 1,
+    "checks": 1,
+    "passed": 0,
+    "warnings": 0,
+    "failed": 0,
+    "errors": 1,
+    "duration": 0,
+    "status": "fail"
+  },
+  "files": [
+    {
+      "file": "error.yaml",
+      "error": null,
+      "results": [
+        {
+          "name": "tcp port 1 refuses connection",
+          "protocol": "tcp",
+          "status": "error",
+          "ok": false,
+          "error": "connect ECONNREFUSED 127.0.0.1:1",
+          "failures": [
+            {
+              "path": "",
+              "message": "check failed: connect ECONNREFUSED 127.0.0.1:1"
+            }
+          ],
+          "warnings": [],
+          "result": null
+        }
+      ]
+    }
+  ]
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `generatedAt` | Report generation time, ISO 8601 |
+| `summary.status` | Overall status: `fail` when anything failed or errored, `warning` when there is a warning or no check was run, `pass` otherwise |
+| `summary.files`, `summary.checks` | Number of expectation files and checks |
+| `summary.passed`, `summary.warnings`, `summary.failed`, `summary.errors` | Number of checks per status, an unreadable file counts as an error |
+| `summary.duration` | Sum of the checks' response times in milliseconds, checks within a file run in parallel so wall-clock time is usually shorter |
+| `files[].file` | Expectation file path |
+| `files[].error` | Error message when the file could not be run, `null` otherwise |
+| `files[].results[].name`, `.protocol` | Check name and protocol |
+| `files[].results[].status` | `pass`, `warning`, `fail`, or `error` |
+| `files[].results[].ok` | `true` for `pass` and `warning`, `false` otherwise |
+| `files[].results[].failures` | Mismatches, each with the dotted `path` of the field and a `message` |
+| `files[].results[].warnings` | Warning messages |
+| `files[].results[].error` | Error message, only for `error` status |
+| `files[].results[].result` | Full captured result, `null` for `error` status |
+
+### JUnit
+
+JUnit XML, which most CI tools can display as test results. Each expectation file is a testsuite and each check a testcase, with the protocol as classname and the response time as time:
+
+| Health | JUnit |
+|--------|-------|
+| `pass` | Testcase without child element |
+| `warning` | `<skipped>` with the warnings as message, JUnit has no warning outcome and CI tools show skipped as neither passed nor failed |
+| `fail` | `<failure type="expectation">` with the first mismatch as message and every mismatch as content |
+| `error` | `<error type="check">` with the error message |
+| Unreadable file | A testcase named after the file, with `<error type="file">` |
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="health" tests="4" failures="1" errors="1" skipped="1" time="0.912" timestamp="2026-11-23T23:51:23.164Z">
+  <testsuite name="pass.yaml" tests="1" failures="0" errors="0" skipped="0" time="0.306" timestamp="2026-11-23T23:51:23.164Z">
+    <testcase name="udp discard port stays silent" classname="udp" time="0.306"/>
+  </testsuite>
+  <testsuite name="warning.yaml" tests="1" failures="0" errors="0" skipped="1" time="0.304" timestamp="2026-11-23T23:51:23.164Z">
+    <testcase name="udp discard port without expectations" classname="udp" time="0.304">
+      <skipped message="no expectations, only verifies that the request succeeds"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="fail.yaml" tests="1" failures="1" errors="0" skipped="0" time="0.302" timestamp="2026-11-23T23:51:23.164Z">
+    <testcase name="udp discard port replies" classname="udp" time="0.302">
+      <failure type="expectation" message="responded: expected true, got false">responded: expected true, got false</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="error.yaml" tests="1" failures="0" errors="1" skipped="0" time="0.000" timestamp="2026-11-23T23:51:23.164Z">
+    <testcase name="tcp port 1 refuses connection" classname="tcp" time="0.000">
+      <error type="check" message="connect ECONNREFUSED 127.0.0.1:1">check failed: connect ECONNREFUSED 127.0.0.1:1</error>
+    </testcase>
+  </testsuite>
+</testsuites>
+```
+
+For example, in a GitLab CI job:
+
+```yaml
+health:
+  script:
+    - health check --format junit --output junit.xml health.yaml
+  artifacts:
+    when: always
+    reports:
+      junit: junit.xml
+```
+
+### HTML
+
+A single self-contained page, meant to be shared with people or attached to CI runs:
+
+```bash
+health check --format html --output report.html health.yaml
+```
+
+![HTML report](screenshots/report-html.png)
+
+* An overall banner and per-status counts at the top, then every expectation file with each check's status, protocol, response time, failures, and warnings.
+* Each status has an icon and a label as well as a colour, so the report doesn't rely on colour alone.
+* The full captured result of each check is collapsed under "Captured result", strings longer than 2000 characters such as large response bodies are truncated.
+* No scripts or external assets, so it can be opened offline and is safe to publish, all captured values are escaped.
+* Follows the browser's light or dark mode, and prints without the collapsed captured results.
 
 ## Expectation files
 

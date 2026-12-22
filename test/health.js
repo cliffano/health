@@ -81,7 +81,7 @@ describe("health - check", function () {
     });
   });
 
-  it("should report ok result when expectation matches", function (done) {
+  it("should report pass status when expectation matches", function (done) {
     sinon.stub(httpChecker, "check").callsFake(function (request, cb) {
       assert.equals(request, { url: "https://somehost" });
       cb(null, { status: 200, headers: { "content-type": "text/html" } });
@@ -98,8 +98,10 @@ describe("health - check", function () {
         assert.equals(result, {
           name: "somecheck",
           protocol: "https",
+          status: "pass",
           ok: true,
           failures: [],
+          warnings: [],
           result: { status: 200, headers: { "content-type": "text/html" } },
         });
         done();
@@ -107,7 +109,7 @@ describe("health - check", function () {
     );
   });
 
-  it("should report failures when expectation does not match", function (done) {
+  it("should report fail status and failures when expectation does not match", function (done) {
     sinon.stub(httpChecker, "check").callsArgWith(1, null, { status: 500 });
     new Health().check(
       {
@@ -118,7 +120,9 @@ describe("health - check", function () {
       function (err, result) {
         assert.isNull(err);
         assert.equals(result.name, "http http://somehost");
+        assert.equals(result.status, "fail");
         assert.isFalse(result.ok);
+        assert.equals(result.warnings, []);
         assert.equals(result.failures, [
           { path: "status", message: "expected 200, got 500" },
         ]);
@@ -127,7 +131,7 @@ describe("health - check", function () {
     );
   });
 
-  it("should report failed result instead of error when checker fails", function (done) {
+  it("should report error status instead of callback error when checker fails", function (done) {
     sinon.stub(tcpChecker, "check").callsArgWith(1, new Error("ECONNREFUSED"));
     new Health().check(
       { protocol: "tcp", request: { host: "somehost", port: 1 } },
@@ -136,9 +140,11 @@ describe("health - check", function () {
         assert.equals(result, {
           name: "tcp somehost:1",
           protocol: "tcp",
+          status: "error",
           ok: false,
           error: "ECONNREFUSED",
           failures: [{ path: "", message: "check failed: ECONNREFUSED" }],
+          warnings: [],
           result: null,
         });
         done();
@@ -146,7 +152,7 @@ describe("health - check", function () {
     );
   });
 
-  it("should pass when no expectation and no request are specified", function (done) {
+  it("should report warning status when no expectation and no request are specified", function (done) {
     sinon.stub(tcpChecker, "check").callsFake(function (request, cb) {
       assert.equals(request, {});
       cb(null, { connected: true });
@@ -154,9 +160,44 @@ describe("health - check", function () {
     new Health().check({ protocol: "tcp" }, function (err, result) {
       assert.isNull(err);
       assert.equals(result.name, "tcp");
+      assert.equals(result.status, "warning");
       assert.isTrue(result.ok);
+      assert.equals(result.warnings, [
+        "no expectations, only verifies that the request succeeds",
+      ]);
       done();
     });
+  });
+
+  it("should report warning status when expectation is an empty object", function (done) {
+    sinon.stub(tcpChecker, "check").callsArgWith(1, null, {});
+    new Health().check({ protocol: "tcp", expect: {} }, function (err, result) {
+      assert.equals(result.status, "warning");
+      done();
+    });
+  });
+
+  it("should report pass status when expectation is a non-empty array", function (done) {
+    sinon.stub(tcpChecker, "check").callsArgWith(1, null, [1]);
+    new Health().check(
+      { protocol: "tcp", expect: [1] },
+      function (err, result) {
+        assert.equals(result.status, "pass");
+        done();
+      },
+    );
+  });
+
+  it("should report fail status rather than warning when expectation is a mismatching scalar", function (done) {
+    sinon.stub(tcpChecker, "check").callsArgWith(1, null, {});
+    new Health().check(
+      { protocol: "tcp", expect: "connected" },
+      function (err, result) {
+        assert.equals(result.status, "fail");
+        assert.equals(result.warnings, []);
+        done();
+      },
+    );
   });
 
   it("should derive default name from request name or host when name is unspecified", function (done) {

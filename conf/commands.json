@@ -8,14 +8,25 @@
       "desc": "Verify protocol responses against YAML expectation files, default: health.yaml",
       "options": [
         {
+          "arg": "-f, --format <format>",
+          "desc": "Report format: text, json, junit, or html, default: text"
+        },
+        {
+          "arg": "-o, --output <file>",
+          "desc": "Write the report to a file instead of stdout"
+        },
+        {
           "arg": "-v, --verbose",
-          "desc": "Display the full captured result of each check"
+          "desc": "Include the full captured result of each check in text format"
         }
       ],
       "examples": [
         "health check",
         "health check http.yaml dns.yaml",
-        "health check --verbose examples/tls.yaml"
+        "health check --verbose examples/tls.yaml",
+        "health check --format json health.yaml | jq .summary",
+        "health check --format junit --output junit.xml health.yaml",
+        "health check --format html --output report.html health.yaml"
       ]
     }
   }
