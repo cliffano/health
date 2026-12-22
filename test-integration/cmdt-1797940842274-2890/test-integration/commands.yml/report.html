@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health report: Some checks did not pass</title>
+<style>
+:root {
+  --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #656d76;
+  --border: #d0d7de; --code: #f6f8fa;
+  --pass: #1a7f37; --pass-bg: #dafbe1;
+  --warning: #9a6700; --warning-bg: #fff8c5;
+  --fail: #cf222e; --fail-bg: #ffebe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #8d96a0;
+    --border: #30363d; --code: #0d1117;
+    --pass: #3fb950; --pass-bg: rgba(46, 160, 67, 0.15);
+    --warning: #d29922; --warning-bg: rgba(187, 128, 9, 0.15);
+    --fail: #f85149; --fail-bg: rgba(248, 81, 73, 0.15);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 48px; }
+code, pre, .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+header h1 { margin: 0; font-size: 26px; }
+header p { margin: 4px 0 0; color: var(--muted); }
+.pass { --tone: var(--pass); --tone-bg: var(--pass-bg); }
+.warning { --tone: var(--warning); --tone-bg: var(--warning-bg); }
+.fail, .error { --tone: var(--fail); --tone-bg: var(--fail-bg); }
+.banner {
+  display: flex; align-items: center; gap: 16px; margin: 24px 0;
+  padding: 18px 20px; border-radius: 10px; background: var(--tone-bg);
+  border: 1px solid var(--tone);
+}
+.banner .icon {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--tone);
+  color: #fff; font-size: 22px; font-weight: 700;
+}
+.banner h2 { margin: 0; font-size: 20px; color: var(--tone); }
+.banner p { margin: 2px 0 0; }
+.tiles {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-bottom: 28px;
+}
+.tile {
+  background: var(--card); border: 1px solid var(--border);
+  border-top: 4px solid var(--tone); border-radius: 8px; padding: 12px 16px;
+}
+.tile .count { font-size: 30px; font-weight: 700; color: var(--tone); }
+.tile .label { color: var(--muted); }
+.tile.zero .count { color: var(--muted); }
+section.file {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; margin-bottom: 20px; overflow: hidden;
+}
+section.file > h3 {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 0; padding: 12px 16px; font-size: 15px;
+  border-bottom: 1px solid var(--border);
+}
+section.file > h3 .mono { font-size: 14px; margin-right: auto; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px;
+  border-radius: 999px; font-size: 12px; font-weight: 600;
+  color: var(--tone); background: var(--tone-bg); white-space: nowrap;
+}
+.check { border-left: 4px solid var(--tone); padding: 12px 16px; }
+.check + .check { border-top: 1px solid var(--border); }
+.check .head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.check .name { font-weight: 600; }
+.check .protocol {
+  color: var(--muted); border: 1px solid var(--border); border-radius: 4px;
+  padding: 0 6px; font-size: 12px;
+}
+.check .time { margin-left: auto; color: var(--muted); }
+.check ul { margin: 8px 0 0; padding-left: 20px; color: var(--tone); }
+.check li code { color: var(--text); }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+pre {
+  margin: 8px 0 0; padding: 12px; max-height: 420px; overflow: auto;
+  background: var(--code); border: 1px solid var(--border); border-radius: 6px;
+}
+.note { padding: 12px 16px; color: var(--tone); background: var(--tone-bg); }
+footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+@media (max-width: 640px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .check .time { margin-left: 0; }
+}
+@media print {
+  body { background: #fff; }
+  details { display: none; }
+  section.file, .check { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Health report</h1>
+<p>Generated <time datetime="2026-12-22T12:00:47.957Z">2026-12-22 12:00:47 UTC</time> · 2 files · 2 checks</p>
+</header>
+<div class="banner fail" role="status">
+<div class="icon" aria-hidden="true">✗</div>
+<div><h2>Some checks did not pass</h2><p>1 passed, 0 warnings, 0 failed, 1 error</p></div>
+</div>
+<div class="tiles">
+<div class="tile pass"><div class="count">1</div><div class="label">Passed</div></div>
+<div class="tile warning zero"><div class="count">0</div><div class="label">Warnings</div></div>
+<div class="tile fail zero"><div class="count">0</div><div class="label">Failed</div></div>
+<div class="tile error"><div class="count">1</div><div class="label">Errors</div></div>
+</div>
+<section class="file"><h3><span class="mono">pass.yaml</span><span class="pill pass"><span aria-hidden="true">✓</span> 1 passed</span></h3><div class="check pass"><div class="head"><span class="pill pass"><span aria-hidden="true">✓</span> Passed</span><span class="name">udp discard port stays silent</span><span class="protocol mono">udp</span><span class="time mono">300 ms</span></div><details><summary>Captured result</summary><pre>{
+  &quot;responded&quot;: false,
+  &quot;responseTime&quot;: 300,
+  &quot;data&quot;: &quot;&quot;,
+  &quot;dataHex&quot;: &quot;&quot;,
+  &quot;bytesReceived&quot;: 0
+}</pre></details></div></section>
+<section class="file"><h3><span class="mono">error.yaml</span><span class="pill error"><span aria-hidden="true">✗</span> 1 error</span></h3><div class="check error"><div class="head"><span class="pill error"><span aria-hidden="true">✗</span> Error</span><span class="name">tcp port 1 refuses connection</span><span class="protocol mono">tcp</span></div><ul><li>check failed: connect ECONNREFUSED 127.0.0.1:1</li></ul></div></section>
+<footer>Generated by Health. Green is passed, yellow is a warning that neither passed nor failed, red is failed or error.</footer>
+</main>
+</body>
+</html>

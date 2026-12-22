@@ -1,4 +1,4 @@
-test | /opt/hostedtoolcache/node/26.13.1/x64/lib/node_modules/bob/node_modules/.bin/mocha --colors --reporter spec --recursive test/
+test | /home/runner/work/health/health/node_modules/mocha/bin/mocha.js --colors --reporter spec --recursive test/
 
 [0m[0m
 [0m  dns - check[0m
@@ -87,10 +87,48 @@ test | /opt/hostedtoolcache/node/26.13.1/x64/lib/node_modules/bob/node_modules/.
   [32m  [32m✔[39m[0m[90m should log created file and exit 0 when health init succeeds[0m
 
 [0m  cli - check[0m
-  [32m  [32m✔[39m[0m[90m should check health.yaml and exit 0 when no file is specified and all checks pass[0m
-  [32m  [32m✔[39m[0m[90m should check specified files verbosely and exit 1 when a check fails[0m
+  [32m  [32m✔[39m[0m[90m should check health.yaml in text format and exit 0 when no option is specified and checks pass[0m
+  [32m  [32m✔[39m[0m[90m should not use colour when stdout is not a terminal[0m
+  [32m  [32m✔[39m[0m[90m should not use colour when NO_COLOR is set[0m
   [32m  [32m✔[39m[0m[90m should default to health.yaml when args are absent[0m
+  [32m  [32m✔[39m[0m[90m should check specified files verbosely in specified format and exit 1 when a check fails[0m
+  [32m  [32m✔[39m[0m[90m should write report without colour to output file and print summary when output is specified[0m
+  [32m  [32m✔[39m[0m[90m should exit with error when output file cannot be written[0m
+  [32m  [32m✔[39m[0m[90m should exit with error without running checks when format is unknown[0m
   [32m  [32m✔[39m[0m[90m should exit with error when checks cannot be run[0m
+
+[0m  html - format[0m
+  [32m  [32m✔[39m[0m[90m should render a self-contained document without scripts or external assets[0m
+  [32m  [32m✔[39m[0m[90m should show red banner, readable time and counts when something failed[0m
+  [32m  [32m✔[39m[0m[90m should show green banner and muted zero tiles when every check passed[0m
+  [32m  [32m✔[39m[0m[90m should show yellow banner when there are only warnings[0m
+  [32m  [32m✔[39m[0m[90m should render each check with status class, pill, protocol and time[0m
+  [32m  [32m✔[39m[0m[90m should escape names, messages and captured results[0m
+  [32m  [32m✔[39m[0m[90m should truncate long captured strings[0m
+  [32m  [32m✔[39m[0m[90m should omit captured result when check errored[0m
+  [32m  [32m✔[39m[0m[90m should show file pills with singular and plural labels[0m
+  [32m  [32m✔[39m[0m[90m should show notes for unreadable and empty files[0m
+  [32m  [32m✔[39m[0m[90m should default generation time to now when unspecified[0m
+
+[0m  json - format[0m
+  [32m  [32m✔[39m[0m[90m should include generation time, summary, and every file when reports are mixed[0m
+  [32m  [32m✔[39m[0m[90m should default generation time to now when unspecified[0m
+
+[0m  junit - format[0m
+  [32m  [32m✔[39m[0m[90m should declare XML and total counts on testsuites[0m
+  [32m  [32m✔[39m[0m[90m should map each file to a testsuite with its own counts[0m
+  [32m  [32m✔[39m[0m[90m should map pass to a plain testcase with protocol as classname[0m
+  [32m  [32m✔[39m[0m[90m should map warning to skipped[0m
+  [32m  [32m✔[39m[0m[90m should map fail to failure with every failure message escaped[0m
+  [32m  [32m✔[39m[0m[90m should map error to error with zero time when there is no result[0m
+  [32m  [32m✔[39m[0m[90m should map unreadable file to an error testcase[0m
+  [32m  [32m✔[39m[0m[90m should strip characters that are invalid in XML[0m
+  [32m  [32m✔[39m[0m[90m should default timestamp to now and omit path prefix when failure has no path[0m
+
+[0m  text - format[0m
+  [32m  [32m✔[39m[0m[90m should list every status, failure, warning and summary when reports are mixed[0m
+  [32m  [32m✔[39m[0m[90m should include full captured result when verbose is true[0m
+  [32m  [32m✔[39m[0m[90m should apply status colours when colour is enabled by default[0m
 
 [0m  health - constructor[0m
   [32m  [32m✔[39m[0m[90m should set opts when specified[0m
@@ -103,10 +141,13 @@ test | /opt/hostedtoolcache/node/26.13.1/x64/lib/node_modules/bob/node_modules/.
 
 [0m  health - check[0m
   [32m  [32m✔[39m[0m[90m should pass error to callback when protocol is unknown[0m
-  [32m  [32m✔[39m[0m[90m should report ok result when expectation matches[0m
-  [32m  [32m✔[39m[0m[90m should report failures when expectation does not match[0m
-  [32m  [32m✔[39m[0m[90m should report failed result instead of error when checker fails[0m
-  [32m  [32m✔[39m[0m[90m should pass when no expectation and no request are specified[0m
+  [32m  [32m✔[39m[0m[90m should report pass status when expectation matches[0m
+  [32m  [32m✔[39m[0m[90m should report fail status and failures when expectation does not match[0m
+  [32m  [32m✔[39m[0m[90m should report error status instead of callback error when checker fails[0m
+  [32m  [32m✔[39m[0m[90m should report warning status when no expectation and no request are specified[0m
+  [32m  [32m✔[39m[0m[90m should report warning status when expectation is an empty object[0m
+  [32m  [32m✔[39m[0m[90m should report pass status when expectation is a non-empty array[0m
+  [32m  [32m✔[39m[0m[90m should report fail status rather than warning when expectation is a mismatching scalar[0m
   [32m  [32m✔[39m[0m[90m should derive default name from request name or host when name is unspecified[0m
 
 [0m  health - checkFile[0m
@@ -166,11 +207,20 @@ test | /opt/hostedtoolcache/node/26.13.1/x64/lib/node_modules/bob/node_modules/.
 [0m  matcher - match mixed keys[0m
   [32m  [32m✔[39m[0m[90m should treat an object mixing operators and plain keys as partial match[0m
 
-[0m  reporter - report[0m
-  [32m  [32m✔[39m[0m[90m should list passed checks with response time when available[0m
-  [32m  [32m✔[39m[0m[90m should list failures with and without path when checks fail[0m
-  [32m  [32m✔[39m[0m[90m should count unreadable file as failed when file has an error[0m
-  [32m  [32m✔[39m[0m[90m should include full captured result when verbose is true[0m
+[0m  summary - summarise[0m
+  [32m  [32m✔[39m[0m[90m should count every status and file errors when reports are mixed[0m
+  [32m  [32m✔[39m[0m[90m should report pass status when every check passed[0m
+  [32m  [32m✔[39m[0m[90m should report warning status when there are warnings but no failures[0m
+  [32m  [32m✔[39m[0m[90m should report warning status when no check was run[0m
+  [32m  [32m✔[39m[0m[90m should report fail status when only a file error happened[0m
+
+[0m  summary - describe[0m
+  [32m  [32m✔[39m[0m[90m should pluralise warnings and errors when counts are not one[0m
+  [32m  [32m✔[39m[0m[90m should use singular warning and error when counts are one[0m
+
+[0m  summary - exitCode[0m
+  [32m  [32m✔[39m[0m[90m should return 1 when status is fail[0m
+  [32m  [32m✔[39m[0m[90m should return 0 when status is pass or warning[0m
 
 [0m  util - once[0m
   [32m  [32m✔[39m[0m[90m should only pass the first call through when called multiple times[0m
@@ -193,26 +243,31 @@ test | /opt/hostedtoolcache/node/26.13.1/x64/lib/node_modules/bob/node_modules/.
   [32m  [32m✔[39m[0m[90m should return undefined when no payload is specified[0m
 
 
-[92m [0m[32m 129 passing[0m[90m (120ms)[0m
+[92m [0m[32m 167 passing[0m[90m (155ms)[0m
 
 SUCCESS | exit code 0
----------------|---------|----------|---------|---------|-------------------
-File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
----------------|---------|----------|---------|---------|-------------------
-All files      |     100 |      100 |     100 |     100 |                   
- lib           |     100 |      100 |     100 |     100 |                   
-  cli.js       |     100 |      100 |     100 |     100 |                   
-  health.js    |     100 |      100 |     100 |     100 |                   
-  matcher.js   |     100 |      100 |     100 |     100 |                   
-  reporter.js  |     100 |      100 |     100 |     100 |                   
-  util.js      |     100 |      100 |     100 |     100 |                   
- lib/checkers  |     100 |      100 |     100 |     100 |                   
-  dns.js       |     100 |      100 |     100 |     100 |                   
-  http.js      |     100 |      100 |     100 |     100 |                   
-  http2.js     |     100 |      100 |     100 |     100 |                   
-  ntp.js       |     100 |      100 |     100 |     100 |                   
-  tcp.js       |     100 |      100 |     100 |     100 |                   
-  tls.js       |     100 |      100 |     100 |     100 |                   
-  udp.js       |     100 |      100 |     100 |     100 |                   
-  websocket.js |     100 |      100 |     100 |     100 |                   
----------------|---------|----------|---------|---------|-------------------
+----------------|---------|----------|---------|---------|-------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------|---------|----------|---------|---------|-------------------
+All files       |     100 |      100 |     100 |     100 |                   
+ lib            |     100 |      100 |     100 |     100 |                   
+  cli.js        |     100 |      100 |     100 |     100 |                   
+  health.js     |     100 |      100 |     100 |     100 |                   
+  matcher.js    |     100 |      100 |     100 |     100 |                   
+  summary.js    |     100 |      100 |     100 |     100 |                   
+  util.js       |     100 |      100 |     100 |     100 |                   
+ lib/checkers   |     100 |      100 |     100 |     100 |                   
+  dns.js        |     100 |      100 |     100 |     100 |                   
+  http.js       |     100 |      100 |     100 |     100 |                   
+  http2.js      |     100 |      100 |     100 |     100 |                   
+  ntp.js        |     100 |      100 |     100 |     100 |                   
+  tcp.js        |     100 |      100 |     100 |     100 |                   
+  tls.js        |     100 |      100 |     100 |     100 |                   
+  udp.js        |     100 |      100 |     100 |     100 |                   
+  websocket.js  |     100 |      100 |     100 |     100 |                   
+ lib/formatters |     100 |      100 |     100 |     100 |                   
+  html.js       |     100 |      100 |     100 |     100 |                   
+  json.js       |     100 |      100 |     100 |     100 |                   
+  junit.js      |     100 |      100 |     100 |     100 |                   
+  text.js       |     100 |      100 |     100 |     100 |                   
+----------------|---------|----------|---------|---------|-------------------

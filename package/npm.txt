@@ -1,0 +1,59 @@
+npm notice
+npm notice 📦  health@1.0.0-pre.0
+npm notice Tarball Contents
+npm notice 34.1kB AGENTS.md
+npm notice 3.5kB CHANGELOG.md
+npm notice 1.1kB LICENSE
+npm notice 8.7kB Makefile
+npm notice 15.9kB README.md
+npm notice 79B bin/health.js
+npm notice 1.1kB conf/commands.json
+npm notice 4.5kB docs/conf-dns.md
+npm notice 6.0kB docs/conf-http.md
+npm notice 4.2kB docs/conf-http2.md
+npm notice 4.2kB docs/conf-ntp.md
+npm notice 4.2kB docs/conf-tcp.md
+npm notice 5.6kB docs/conf-tls.md
+npm notice 4.3kB docs/conf-udp.md
+npm notice 3.9kB docs/conf-websocket.md
+npm notice 283B examples/check.sh
+npm notice 851B examples/dns.yaml
+npm notice 538B examples/health.yaml
+npm notice 1.5kB examples/http.yaml
+npm notice 545B examples/http2.yaml
+npm notice 601B examples/ntp.yaml
+npm notice 835B examples/tcp.yaml
+npm notice 960B examples/tls.yaml
+npm notice 996B examples/udp.yaml
+npm notice 930B examples/websocket.yaml
+npm notice 1.6kB lib/checkers/dns.js
+npm notice 4.6kB lib/checkers/http.js
+npm notice 2.7kB lib/checkers/http2.js
+npm notice 3.6kB lib/checkers/ntp.js
+npm notice 2.6kB lib/checkers/tcp.js
+npm notice 2.9kB lib/checkers/tls.js
+npm notice 2.2kB lib/checkers/udp.js
+npm notice 2.6kB lib/checkers/websocket.js
+npm notice 3.3kB lib/cli.js
+npm notice 10.1kB lib/formatters/html.js
+npm notice 928B lib/formatters/json.js
+npm notice 4.2kB lib/formatters/junit.js
+npm notice 3.0kB lib/formatters/text.js
+npm notice 7.7kB lib/health.js
+npm notice 6.0kB lib/matcher.js
+npm notice 2.3kB lib/summary.js
+npm notice 2.0kB lib/util.js
+npm notice 1.2kB package.json
+npm notice 132.6kB screenshots/report-html.png
+npm notice 422B suntory.yml
+npm notice Tarball Details
+npm notice name: health
+npm notice version: 1.0.0-pre.0
+npm notice filename: health-1.0.0-pre.0.tgz
+npm notice package size: 170.3 kB
+npm notice unpacked size: 306.0 kB
+npm notice shasum: 877ab527eb2209403ba69e9b0d309132fc57d039
+npm notice integrity: sha512-GhrGwaJ0yxF47[...]yt9X71Bv835mg==
+npm notice total files: 45
+npm notice
+health-1.0.0-pre.0.tgz

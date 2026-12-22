@@ -1,0 +1,295 @@
+<!doctype html><html lang="en" data-scrollbar="styled"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="generator" content="clean-jsdoc-theme 5.5.1" /><title>formatters/html.js</title><script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t==='dark'){d.dataset.theme='dark'}else{d.dataset.theme='light'}var fs=localStorage.getItem('clean-font-size');if(fs==='sm'){d.style.fontSize='15px'}else if(fs==='lg'){d.style.fontSize='18px'}var ls=localStorage.getItem('clean-line-spacing');if(ls==='compact'){d.style.setProperty('--clean-line-height','1.4')}else if(ls==='relaxed'){d.style.setProperty('--clean-line-height','1.8')}}catch(_){}}());</script><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&amp;family=Roboto:wght@400;500;600;700&amp;display=swap" /><link rel="stylesheet" href="/_assets/styles.mxynjyqa-9b81641b.css" /></head><body><div class="flex min-h-screen flex-col bg-background text-(--clean-fg)"><header class="sticky top-0 z-30 border-b border-(--clean-border) bg-background"><div class="mx-auto flex h-16 w-full min-w-0 max-w-screen-2xl items-center gap-4 px-4"><a href="/" class="flex min-w-0 items-center pl-3 no-underline"><span class="truncate text-lg font-heading font-bold text-(--clean-fg)">Documentation</span></a><div class="ml-auto flex shrink-0 items-center gap-1"><div class="flex items-center gap-1"><div data-island="cmdk" data-island-id="i1"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Search" title="Search (Ctrl K)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button></div></div><div class="hidden items-center gap-1 md:flex"><div data-island="theme-toggle" data-island-id="i2"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-label="Switch to dark theme" title="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></div><div data-island="settings" data-island-id="i3"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div><div class="md:hidden"><div data-island="mobile-nav" data-island-id="i4"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open navigation" title="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-right" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg></button></div></div></div></div></header><div class="mx-auto grid w-full max-w-screen-2xl flex-1 grid-cols-1 gap-6 px-4 py-6 md:grid-cols-[16rem_minmax(0,1fr)]"><aside class="hidden md:block"><div class="sticky overflow-y-auto [scrollbar-gutter:stable] pr-2 top-20 max-h-[calc(100vh-6rem)]"><div data-island="sidebar" data-island-id="i5"><nav aria-label="Documentation navigation" class="text-(--clean-fg)"><div class="mt-4 first:mt-0"><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Home</span></a></li></ul></div><div class="mt-4 first:mt-0"><button type="button" aria-expanded="true" class="mb-1 flex w-full items-center rounded-xl py-1.5 px-3 text-left text-sm font-bold text-(--clean-fg) cursor-pointer hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Classes</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto shrink-0 transition-transform rotate-90" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/module/health/health" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Health</span></a></li></ul></div><div class="mt-4 first:mt-0"><button type="button" aria-expanded="true" class="mb-1 flex w-full items-center rounded-xl py-1.5 px-3 text-left text-sm font-bold text-(--clean-fg) cursor-pointer hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Modules</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto shrink-0 transition-transform rotate-90" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/module/checkers-dns" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">checkers/dns</span></a></li><li class="my-0.5"><a href="/module/checkers-http" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">checkers/http</span></a></li><li class="my-0.5"><a href="/module/checkers-http2" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">checkers/http2</span></a></li><li class="my-0.5"><a href="/module/checkers-ntp" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">checkers/ntp</span></a></li><li class="my-0.5"><a href="/module/checkers-tcp" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">checkers/tcp</span></a></li><li class="my-0.5"><a href="/module/checkers-tls" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">checkers/tls</span></a></li><li class="my-0.5"><a href="/module/checkers-udp" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">checkers/udp</span></a></li><li class="my-0.5"><a href="/module/checkers-websocket" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">checkers/websocket</span></a></li><li class="my-0.5"><a href="/module/cli" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">cli</span></a></li><li class="my-0.5"><a href="/module/formatters-html" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">formatters/html</span></a></li><li class="my-0.5"><a href="/module/formatters-json" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">formatters/json</span></a></li><li class="my-0.5"><a href="/module/formatters-junit" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">formatters/junit</span></a></li><li class="my-0.5"><a href="/module/formatters-text" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">formatters/text</span></a></li><li class="my-0.5"><a href="/module/health" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">health</span></a></li><li class="my-0.5"><a href="/module/matcher" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">matcher</span></a></li><li class="my-0.5"><a href="/module/summary" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">summary</span></a></li><li class="my-0.5"><a href="/module/util" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">util</span></a></li></ul></div><div class="mt-4 first:mt-0"><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/source" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Source Files</span></a></li></ul></div></nav></div></div></aside><main class="min-w-0 px-4 md:px-8 lg:px-12"><div data-island="code-viewer" data-island-id="i0"><div class="my-4 overflow-hidden rounded-lg border border-(--clean-border) bg-(--clean-bg)"><div class="flex items-center justify-between border-b border-(--clean-border) bg-(--clean-bg-muted) px-3 py-2 text-sm"><span class="font-mono text-(--clean-fg)">formatters/html.js</span><span class="text-xs text-(--clean-fg-muted)">javascript</span></div><div class="h-[calc(100vh-13rem)] min-h-[24rem]"><pre class="m-0 h-full overflow-auto whitespace-pre p-4 text-sm leading-relaxed text-(--clean-fg)"><code class="language-javascript">&quot;use strict&quot;;
+/**
+ * Self-contained HTML report: inline styles, no scripts or external assets,
+ * so it can be opened offline, attached to CI runs, and printed.
+ *
+ * Green means pass, yellow means warning (neither passed nor failed), and
+ * red means fail or error. Every status also has an icon and a label, so the
+ * report does not rely on colour alone.
+ *
+ * @module formatters/html
+ */
+import summary from &quot;../summary.js&quot;;
+
+const MAX_STRING = 2000;
+const LABELS = {
+  pass: &quot;Passed&quot;,
+  warning: &quot;Warning&quot;,
+  fail: &quot;Failed&quot;,
+  error: &quot;Error&quot;,
+};
+const ICONS = { pass: &quot;✓&quot;, warning: &quot;!&quot;, fail: &quot;✗&quot;, error: &quot;✗&quot; };
+const HEADLINES = {
+  pass: &quot;All checks passed&quot;,
+  warning: &quot;Passed with warnings&quot;,
+  fail: &quot;Some checks did not pass&quot;,
+};
+const ENTITIES = {
+  &quot;&amp;&quot;: &quot;&amp;amp;&quot;,
+  &quot;&lt;&quot;: &quot;&amp;lt;&quot;,
+  &quot;>&quot;: &quot;&amp;gt;&quot;,
+  '&quot;': &quot;&amp;quot;&quot;,
+  &quot;'&quot;: &quot;&amp;#39;&quot;,
+};
+
+const STYLE = `
+:root {
+  --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #656d76;
+  --border: #d0d7de; --code: #f6f8fa;
+  --pass: #1a7f37; --pass-bg: #dafbe1;
+  --warning: #9a6700; --warning-bg: #fff8c5;
+  --fail: #cf222e; --fail-bg: #ffebe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #8d96a0;
+    --border: #30363d; --code: #0d1117;
+    --pass: #3fb950; --pass-bg: rgba(46, 160, 67, 0.15);
+    --warning: #d29922; --warning-bg: rgba(187, 128, 9, 0.15);
+    --fail: #f85149; --fail-bg: rgba(248, 81, 73, 0.15);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+    Helvetica, Arial, sans-serif;
+}
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 48px; }
+code, pre, .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+header h1 { margin: 0; font-size: 26px; }
+header p { margin: 4px 0 0; color: var(--muted); }
+.pass { --tone: var(--pass); --tone-bg: var(--pass-bg); }
+.warning { --tone: var(--warning); --tone-bg: var(--warning-bg); }
+.fail, .error { --tone: var(--fail); --tone-bg: var(--fail-bg); }
+.banner {
+  display: flex; align-items: center; gap: 16px; margin: 24px 0;
+  padding: 18px 20px; border-radius: 10px; background: var(--tone-bg);
+  border: 1px solid var(--tone);
+}
+.banner .icon {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--tone);
+  color: #fff; font-size: 22px; font-weight: 700;
+}
+.banner h2 { margin: 0; font-size: 20px; color: var(--tone); }
+.banner p { margin: 2px 0 0; }
+.tiles {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-bottom: 28px;
+}
+.tile {
+  background: var(--card); border: 1px solid var(--border);
+  border-top: 4px solid var(--tone); border-radius: 8px; padding: 12px 16px;
+}
+.tile .count { font-size: 30px; font-weight: 700; color: var(--tone); }
+.tile .label { color: var(--muted); }
+.tile.zero .count { color: var(--muted); }
+section.file {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; margin-bottom: 20px; overflow: hidden;
+}
+section.file > h3 {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 0; padding: 12px 16px; font-size: 15px;
+  border-bottom: 1px solid var(--border);
+}
+section.file > h3 .mono { font-size: 14px; margin-right: auto; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px;
+  border-radius: 999px; font-size: 12px; font-weight: 600;
+  color: var(--tone); background: var(--tone-bg); white-space: nowrap;
+}
+.check { border-left: 4px solid var(--tone); padding: 12px 16px; }
+.check + .check { border-top: 1px solid var(--border); }
+.check .head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.check .name { font-weight: 600; }
+.check .protocol {
+  color: var(--muted); border: 1px solid var(--border); border-radius: 4px;
+  padding: 0 6px; font-size: 12px;
+}
+.check .time { margin-left: auto; color: var(--muted); }
+.check ul { margin: 8px 0 0; padding-left: 20px; color: var(--tone); }
+.check li code { color: var(--text); }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+pre {
+  margin: 8px 0 0; padding: 12px; max-height: 420px; overflow: auto;
+  background: var(--code); border: 1px solid var(--border); border-radius: 6px;
+}
+.note { padding: 12px 16px; color: var(--tone); background: var(--tone-bg); }
+footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+@media (max-width: 640px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .check .time { margin-left: 0; }
+}
+@media print {
+  body { background: #fff; }
+  details { display: none; }
+  section.file, .check { break-inside: avoid; }
+}
+`;
+
+/**
+ * Escape text for use in HTML content and attribute values.
+ *
+ * @param {*} value - value to escape
+ * @return {String} escaped text
+ * @private
+ */
+function _escape(value) {
+  return String(value).replace(/[&amp;&lt;>&quot;']/g, (c) => ENTITIES[c]);
+}
+
+/**
+ * Pretty-print a captured result, truncating long strings such as bodies.
+ *
+ * @param {Object} result - captured protocol result
+ * @return {String} JSON text
+ * @private
+ */
+function _resultJson(result) {
+  return JSON.stringify(
+    result,
+    function (key, value) {
+      if (typeof value === &quot;string&quot; &amp;&amp; value.length > MAX_STRING) {
+        const more = value.length - MAX_STRING;
+        return `${value.slice(0, MAX_STRING)}… (${more} more characters)`;
+      }
+      return value;
+    },
+    2,
+  );
+}
+
+/**
+ * Build a status pill.
+ *
+ * @param {String} status - pass, warning, fail, or error
+ * @param {String} [text] - pill text, defaults to the status label
+ * @return {String} pill HTML
+ * @private
+ */
+function _pill(status, text) {
+  return `&lt;span class=&quot;pill ${status}&quot;>&lt;span aria-hidden=&quot;true&quot;>${ICONS[status]}&lt;/span> ${_escape(text || LABELS[status])}&lt;/span>`;
+}
+
+/**
+ * Build the HTML for a single check result.
+ *
+ * @param {Object} result - check result from Health#check
+ * @return {String} check HTML
+ * @private
+ */
+function _check(result) {
+  const time =
+    result.result?.responseTime !== undefined
+      ? `&lt;span class=&quot;time mono&quot;>${_escape(result.result.responseTime)} ms&lt;/span>`
+      : &quot;&quot;;
+  const items = result.failures
+    .map(function (f) {
+      const path = f.path ? `&lt;code>${_escape(f.path)}&lt;/code>: ` : &quot;&quot;;
+      return `&lt;li>${path}${_escape(f.message)}&lt;/li>`;
+    })
+    .concat(result.warnings.map((w) => `&lt;li>${_escape(w)}&lt;/li>`));
+  const list = items.length > 0 ? `&lt;ul>${items.join(&quot;&quot;)}&lt;/ul>` : &quot;&quot;;
+  const captured = result.result
+    ? `&lt;details>&lt;summary>Captured result&lt;/summary>&lt;pre>${_escape(_resultJson(result.result))}&lt;/pre>&lt;/details>`
+    : &quot;&quot;;
+  return `&lt;div class=&quot;check ${result.status}&quot;>&lt;div class=&quot;head&quot;>${_pill(result.status)}&lt;span class=&quot;name&quot;>${_escape(result.name)}&lt;/span>&lt;span class=&quot;protocol mono&quot;>${_escape(result.protocol)}&lt;/span>${time}&lt;/div>${list}${captured}&lt;/div>`;
+}
+
+/**
+ * Build the HTML section of an expectation file report.
+ *
+ * @param {Object} report - { file, error, results } report
+ * @return {String} section HTML
+ * @private
+ */
+function _file(report) {
+  const counts = summary.summarise([report]);
+  const pills = [
+    [&quot;pass&quot;, counts.passed, &quot;passed&quot;, &quot;passed&quot;],
+    [&quot;warning&quot;, counts.warnings, &quot;warning&quot;, &quot;warnings&quot;],
+    [&quot;fail&quot;, counts.failed, &quot;failed&quot;, &quot;failed&quot;],
+    [&quot;error&quot;, counts.errors, &quot;error&quot;, &quot;errors&quot;],
+  ]
+    .filter(([, count]) => count > 0)
+    .map(([status, count, one, many]) =>
+      _pill(status, `${count} ${count === 1 ? one : many}`),
+    )
+    .join(&quot;&quot;);
+  let body = report.results.map(_check).join(&quot;&quot;);
+  if (report.error) {
+    body = `&lt;div class=&quot;note error&quot;>✗ Could not run file: ${_escape(report.error.message)}&lt;/div>${body}`;
+  } else if (report.results.length === 0) {
+    body = `&lt;div class=&quot;note warning&quot;>! No checks in this file&lt;/div>`;
+  }
+  return `&lt;section class=&quot;file&quot;>&lt;h3>&lt;span class=&quot;mono&quot;>${_escape(report.file)}&lt;/span>${pills}&lt;/h3>${body}&lt;/section>`;
+}
+
+/**
+ * Build a summary tile.
+ *
+ * @param {String} status - tile tone
+ * @param {Number} count - count to display
+ * @param {String} label - tile label
+ * @return {String} tile HTML
+ * @private
+ */
+function _tile(status, count, label) {
+  const zero = count === 0 ? &quot; zero&quot; : &quot;&quot;;
+  return `&lt;div class=&quot;tile ${status}${zero}&quot;>&lt;div class=&quot;count&quot;>${count}&lt;/div>&lt;div class=&quot;label&quot;>${label}&lt;/div>&lt;/div>`;
+}
+
+/**
+ * Format check reports as a self-contained HTML page.
+ *
+ * @param {Array} reports - list of { file, error, results } from Health#checkFiles
+ * @param {Object} [opts] - optional settings
+ * @param {Date} [opts.generatedAt=now] - report generation time
+ * @return {String} HTML document
+ */
+function format(reports, opts) {
+  opts = opts || {};
+  const generatedAt = (opts.generatedAt || new Date()).toISOString();
+  const readableTime = generatedAt.replace(&quot;T&quot;, &quot; &quot;).replace(/\.\d+Z$/, &quot; UTC&quot;);
+  const counts = summary.summarise(reports);
+  const files = `${counts.files} file${counts.files === 1 ? &quot;&quot; : &quot;s&quot;}`;
+  const checks = `${counts.checks} check${counts.checks === 1 ? &quot;&quot; : &quot;s&quot;}`;
+  return `&lt;!DOCTYPE html>
+&lt;html lang=&quot;en&quot;>
+&lt;head>
+&lt;meta charset=&quot;utf-8&quot;>
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+&lt;title>Health report: ${_escape(HEADLINES[counts.status])}&lt;/title>
+&lt;style>${STYLE}&lt;/style>
+&lt;/head>
+&lt;body>
+&lt;main>
+&lt;header>
+&lt;h1>Health report&lt;/h1>
+&lt;p>Generated &lt;time datetime=&quot;${generatedAt}&quot;>${readableTime}&lt;/time> · ${files} · ${checks}&lt;/p>
+&lt;/header>
+&lt;div class=&quot;banner ${counts.status}&quot; role=&quot;status&quot;>
+&lt;div class=&quot;icon&quot; aria-hidden=&quot;true&quot;>${ICONS[counts.status]}&lt;/div>
+&lt;div>&lt;h2>${HEADLINES[counts.status]}&lt;/h2>&lt;p>${_escape(summary.describe(counts))}&lt;/p>&lt;/div>
+&lt;/div>
+&lt;div class=&quot;tiles&quot;>
+${_tile(&quot;pass&quot;, counts.passed, &quot;Passed&quot;)}
+${_tile(&quot;warning&quot;, counts.warnings, &quot;Warnings&quot;)}
+${_tile(&quot;fail&quot;, counts.failed, &quot;Failed&quot;)}
+${_tile(&quot;error&quot;, counts.errors, &quot;Errors&quot;)}
+&lt;/div>
+${reports.map(_file).join(&quot;\n&quot;)}
+&lt;footer>Generated by Health. Green is passed, yellow is a warning that neither passed nor failed, red is failed or error.&lt;/footer>
+&lt;/main>
+&lt;/body>
+&lt;/html>`;
+}
+
+export default { format };
+</code></pre></div></div></div></main></div><footer class="border-t border-(--clean-border) bg-background py-6 text-sm text-muted-foreground"><div class="mx-auto flex w-full max-w-screen-2xl flex-col items-start justify-between gap-2 px-4 md:flex-row md:items-center"><div class="flex items-center gap-1.5"><span>Documentation</span><span>© 2026</span></div></div></footer></div><script type="application/json" data-island-props>{"i0":{"language":"javascript","filename":"formatters/html.js"},"i1":{"basePath":"/","searchIndexUrl":"/_assets/search-index.mxynjyqa-9b81641b.json"},"i2":{},"i3":{},"i4":{"nav":[{"label":"Home","slug":"","order":-1},{"label":"Health","slug":"module/health/health","group":"Classes","order":0},{"label":"checkers/dns","slug":"module/checkers-dns","group":"Modules","order":1},{"label":"checkers/http","slug":"module/checkers-http","group":"Modules","order":1},{"label":"checkers/http2","slug":"module/checkers-http2","group":"Modules","order":1},{"label":"checkers/ntp","slug":"module/checkers-ntp","group":"Modules","order":1},{"label":"checkers/tcp","slug":"module/checkers-tcp","group":"Modules","order":1},{"label":"checkers/tls","slug":"module/checkers-tls","group":"Modules","order":1},{"label":"checkers/udp","slug":"module/checkers-udp","group":"Modules","order":1},{"label":"checkers/websocket","slug":"module/checkers-websocket","group":"Modules","order":1},{"label":"cli","slug":"module/cli","group":"Modules","order":1},{"label":"formatters/html","slug":"module/formatters-html","group":"Modules","order":1},{"label":"formatters/json","slug":"module/formatters-json","group":"Modules","order":1},{"label":"formatters/junit","slug":"module/formatters-junit","group":"Modules","order":1},{"label":"formatters/text","slug":"module/formatters-text","group":"Modules","order":1},{"label":"health","slug":"module/health","group":"Modules","order":1},{"label":"matcher","slug":"module/matcher","group":"Modules","order":1},{"label":"summary","slug":"module/summary","group":"Modules","order":1},{"label":"util","slug":"module/util","group":"Modules","order":1},{"label":"Source Files","slug":"source","order":11}],"currentSlug":"source/formatters/html-js","basePath":"/","collapsibleGroups":["Classes","Modules"]},"i5":{"nav":[{"label":"Home","slug":"","order":-1},{"label":"Health","slug":"module/health/health","group":"Classes","order":0},{"label":"checkers/dns","slug":"module/checkers-dns","group":"Modules","order":1},{"label":"checkers/http","slug":"module/checkers-http","group":"Modules","order":1},{"label":"checkers/http2","slug":"module/checkers-http2","group":"Modules","order":1},{"label":"checkers/ntp","slug":"module/checkers-ntp","group":"Modules","order":1},{"label":"checkers/tcp","slug":"module/checkers-tcp","group":"Modules","order":1},{"label":"checkers/tls","slug":"module/checkers-tls","group":"Modules","order":1},{"label":"checkers/udp","slug":"module/checkers-udp","group":"Modules","order":1},{"label":"checkers/websocket","slug":"module/checkers-websocket","group":"Modules","order":1},{"label":"cli","slug":"module/cli","group":"Modules","order":1},{"label":"formatters/html","slug":"module/formatters-html","group":"Modules","order":1},{"label":"formatters/json","slug":"module/formatters-json","group":"Modules","order":1},{"label":"formatters/junit","slug":"module/formatters-junit","group":"Modules","order":1},{"label":"formatters/text","slug":"module/formatters-text","group":"Modules","order":1},{"label":"health","slug":"module/health","group":"Modules","order":1},{"label":"matcher","slug":"module/matcher","group":"Modules","order":1},{"label":"summary","slug":"module/summary","group":"Modules","order":1},{"label":"util","slug":"module/util","group":"Modules","order":1},{"label":"Source Files","slug":"source","order":11}],"currentSlug":"source/formatters/html-js","basePath":"/","collapsibleGroups":["Classes","Modules"]}}</script><script type="module">(function(){var map={"theme-toggle":"/_islands/theme-toggle-QY7OQR42.js","settings":"/_islands/settings-CL5347B6.js","code-viewer":"/_islands/code-viewer-VK44N4TL.js","embed":"/_islands/embed-UPEP7SZ5.js","playground":"/_islands/playground-KXHBCVHW.js","tabs":"/_islands/tabs-NRSQKCSU.js","sidebar":"/_islands/sidebar-OXMTII3B.js","mobile-nav":"/_islands/mobile-nav-TLEY6CJJ.js","toc":"/_islands/toc-43ZPEQFO.js","toc-mobile":"/_islands/toc-mobile-SIJXZQBJ.js","cmdk":"/_islands/cmdk-VQKWI7RZ.js","code-tabs":"/_islands/code-tabs-COO2NQBJ.js","copy-btn":"/_islands/copy-btn-FTSBJWD6.js","copy-page":"/_islands/copy-page-OBGYBKVI.js"};var seen=new Set();document.querySelectorAll('[data-island]').forEach(function(el){seen.add(el.getAttribute('data-island'));});seen.forEach(function(name){var src=map[name];if(src){import(src);}});})();</script><script>(function(){function flash(h){var b=h.querySelector('[data-heading-anchor]');if(!b)return;b.setAttribute('data-copied','');window.setTimeout(function(){b.removeAttribute('data-copied');},3000);}function onClick(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('a'))return;var h=t.closest('h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]');if(!h)return;var id=h.id;if(!id)return;var iconOnly=!!t.closest('[data-heading-anchor]');if(!iconOnly){if(location.hash.slice(1)===id){h.scrollIntoView();}else{location.hash=id;}}try{var url=location.origin+location.pathname+location.search+'#'+id;if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){flash(h);}).catch(function(){});}}catch(_){}}document.addEventListener('click',onClick);}());</script><script>(function(){var IDLE=700;var timers=new WeakMap();function onScroll(e){var el=e.target;if(el===document||el===window)el=document.documentElement;if(!el||!el.classList)return;el.classList.add('clean-scrolling');var prev=timers.get(el);if(prev)window.clearTimeout(prev);timers.set(el,window.setTimeout(function(){el.classList.remove('clean-scrolling');},IDLE));}document.addEventListener('scroll',onScroll,true);}());</script></body></html>

@@ -1,0 +1,81 @@
+- Loading renderer
+[32m✔[39m Loading renderer (351ms)
+- Validating options
+[32m✔[39m Validating options (1ms)
+- Reading sources & docs
+[32m✔[39m Reading sources & docs (2ms)
+- Resolving prose images
+[32m✔[39m Resolving prose images (4ms)
+- Generating pages
+[32m✔[39m Generating pages (137ms)
+- Rendering site
+[32m✔[39m Rendering site (778ms)
+- Cleaning output
+[32m✔[39m Cleaning output (0ms)
+- Writing files
+[32m✔[39m Writing files (16ms)
+clean-jsdoc-theme — build complete in 0.78s
+Output: .bob/doc/jsdoc/  (37 pages, 37 assets)
+
+  Route                                            Size    (gzip)
+─────────────────────────────────────────────────────────────────
+  /                                            160.6 kB   14.5 kB
+  /module/checkers-dns                          34.5 kB    6.0 kB
+  /module/checkers-http                         35.5 kB    6.1 kB
+  /module/checkers-http2                        35.1 kB    6.1 kB
+  /module/checkers-ntp                          34.8 kB    6.1 kB
+  /module/checkers-tcp                          35.4 kB    6.1 kB
+  /module/checkers-tls                          35.6 kB    6.2 kB
+  /module/checkers-udp                          35.7 kB    6.2 kB
+  /module/checkers-websocket                    35.0 kB    6.1 kB
+  /module/cli                                   32.9 kB    5.7 kB
+  /module/formatters-html                       34.8 kB    6.1 kB
+  /module/formatters-json                       34.4 kB    6.0 kB
+  /module/formatters-junit                      34.9 kB    6.1 kB
+  /module/formatters-text                       34.6 kB    6.0 kB
+  /module/health                                33.1 kB    5.8 kB
+  /module/health/health                         47.5 kB    7.0 kB
+  /module/matcher                               37.1 kB    6.3 kB
+  /module/summary                               40.0 kB    6.3 kB
+  /module/util                                  46.1 kB    6.7 kB
+  /source                                       24.6 kB    4.1 kB
+  /source/checkers/dns-js                       22.4 kB    4.5 kB
+  /source/checkers/http-js                      25.7 kB    5.4 kB
+  /source/checkers/http2-js                     23.7 kB    4.9 kB
+  /source/checkers/ntp-js                       24.6 kB    5.3 kB
+  /source/checkers/tcp-js                       23.5 kB    4.8 kB
+  /source/checkers/tls-js                       23.8 kB    5.0 kB
+  /source/checkers/udp-js                       23.2 kB    4.7 kB
+  /source/checkers/websocket-js                 23.5 kB    4.7 kB
+  /source/cli-js                                24.2 kB    5.1 kB
+  /source/formatters/html-js                    32.1 kB    7.5 kB
+  /source/formatters/json-js                    21.8 kB    4.2 kB
+  /source/formatters/junit-js                   25.7 kB    5.3 kB
+  /source/formatters/text-js                    24.0 kB    5.0 kB
+  /source/health-js                             28.8 kB    6.4 kB
+  /source/matcher-js                            27.0 kB    5.7 kB
+  /source/summary-js                            23.2 kB    4.6 kB
+  /source/util-js                               22.9 kB    4.7 kB
+─────────────────────────────────────────────────────────────────
+  Assets
+  _assets/styles.mxynjyqa-9b81641b.css          45.0 kB    8.5 kB
+  _assets/search-index.mxynjyqa-9b81641b.json   33.3 kB    7.4 kB
+  _islands/theme-toggle-QY7OQR42.js               818 B     450 B
+  _islands/settings-CL5347B6.js                   814 B     447 B
+  _islands/code-viewer-VK44N4TL.js                880 B     467 B
+  _islands/embed-UPEP7SZ5.js                      899 B     523 B
+  _islands/playground-KXHBCVHW.js                 957 B     526 B
+  _islands/tabs-NRSQKCSU.js                      1.7 kB     775 B
+  _islands/sidebar-OXMTII3B.js                    818 B     449 B
+  _islands/mobile-nav-TLEY6CJJ.js                 816 B     449 B
+  _islands/toc-43ZPEQFO.js                        809 B     444 B
+  _islands/toc-mobile-SIJXZQBJ.js                 816 B     449 B
+  _islands/cmdk-VQKWI7RZ.js                       815 B     447 B
+  _islands/code-tabs-COO2NQBJ.js                  820 B     450 B
+  _islands/copy-btn-FTSBJWD6.js                   706 B     442 B
+  _islands/copy-page-OBGYBKVI.js                  815 B     449 B
+  _islands/chunk-OVXKVXFO.js                   593.4 kB  138.6 kB
+  _assets/avatar.3ffc8b55.jpg                    2.2 kB    2.2 kB
+  _assets/report-html.db901a54.png             132.6 kB  120.3 kB
+─────────────────────────────────────────────────────────────────
+  HTML 1.3 MB · Markdown 46.7 kB · Assets 818.9 kB · Total 2.1 MB
