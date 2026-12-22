@@ -8,13 +8,13 @@ The key components of the standard include:
 - Project definition and dependency management (npm)
 - Code formatting (Prettier)
 - Static analysis (ESLint)
-- Testing (Mocha + Sinon)
+- Testing (Mocha + Sinon + fast-check)
 
 This document outlines the common conventions that apply across the Node.js projects.
 
 ## Node.js Version & Dependencies
 
-- **Node.js Version**: 22+
+- **Node.js Version**: 22+ (keep `engines.node` in `package.json`, this document, and the CI workflow matrix in sync)
 - **Dependency Manager**: npm
 - **Lock File**: `package-lock.json` (checked in)
 - **Dependency Specification**: `package.json`
@@ -24,8 +24,10 @@ This document outlines the common conventions that apply across the Node.js proj
 ```bash
 npm install package_name          # Add to runtime deps
 npm install --save-dev pkg_name   # Add to dev deps
-make deps                         # Install all deps
+make deps                         # Install all deps exactly as locked (npm ci)
 ```
+
+Always commit `package-lock.json` together with `package.json`. `make deps` runs `npm ci`, which fails when the two are out of sync, and so do the CI and Publish workflows.
 
 ## Project Structure
 
@@ -34,23 +36,25 @@ project/
 ├── bin/                      # CLI entry points
 │   └── <project>.js
 ├── conf/                     # Configuration files (commands.json, etc.)
-├── docs/                     # Extra documentation beyond README.md (Markdown)
-│   └── *.md
 ├── examples/                 # Example configs and usage
 │   └── *.sh
 ├── lib/                      # Main module source files
 │   ├── <module>.js
 │   └── ...
-├── screenshots/              # Images referenced by README.md and docs/
-│   └── *.png
 ├── test/                     # Unit tests
 │   ├── <module>.js
+│   ├── <module>-fuzz.js      # Property-based tests (fast-check)
 │   └── ...
 ├── test-integration/         # Integration tests
 ├── stage/                    # Temporary stage files
 ├── .bob/                     # Bob build output directory
 ├── .bob.json                 # Bob build tool configuration
-├── .github/                  # GitHub workflows
+├── .github/                  # GitHub configuration
+│   ├── workflows/            # GitHub Actions workflows
+│   ├── actionlint.yaml       # actionlint configuration (custom runner labels)
+│   ├── CODEOWNERS            # Default code owners for pull request reviews
+│   ├── dependabot.yml        # Dependabot dependency update configuration
+│   └── SECURITY.md           # Security policy and vulnerability reporting
 ├── .gitignore                # Git ignore rules
 ├── .rtk.json                 # RTK configuration
 ├── avatar.jpg                # Project avatar (80x80 pixels)
@@ -70,7 +74,7 @@ project/
 
 This Node.js project uses **Suntory** as a standard build automation tool that unifies the build pipeline across all projects. The Makefile is sourced from the Suntory project and managed via `make update-to-latest` / `make update-to-version`.
 
-Build tasks are delegated to **Bob** (`bob` CLI), which is the underlying build executor called by the Makefile targets.
+Build tasks are delegated to **Bob** (`bob` CLI), which is the underlying build executor called by the Makefile targets. Bob is a pinned devDependency in `package.json`, installed by `make deps` like any other dependency, and run with `npm exec --no -- bob <task>`. Do not install Bob globally, and upgrade it by changing its version in `package.json` (Dependabot does this too).
 
 ### Common Commands
 
@@ -79,20 +83,21 @@ make ci                # Run full CI pipeline
 make all               # Alias for ci
 make clean             # Remove temporary files using bob clean
 make stage             # Create stage directory using mkdir
-make deps              # Install bob globally and run bob dep
-make deps-upgrade      # Upgrade dependencies using bob updep
-make rmdeps            # Remove node_modules and package-lock.json using bob rmdep
+make deps              # Install dependencies, including bob, using npm ci
+make deps-upgrade      # Upgrade dependencies and refresh package-lock.json using bob updep
+make rmdeps            # Remove node_modules using bob rmdep
 make style             # Check/format code using Prettier (bob style)
 make lint              # Run static analysis using ESLint (bob lint)
 make test              # Run unit tests using Mocha (bob test)
 make test-examples     # Run example shell scripts using bash
 make coverage          # Generate coverage reports using c8 (bob coverage)
-make complexity        # Run complexity analysis (bob complexity)
+make complexity        # Run complexity analysis using ESLint (bob complexity)
 make doc               # Generate documentation using JSDoc (bob doc)
 make package           # Build package (bob package)
 make install           # Link package locally using npm link
 make uninstall         # Unlink package using npm unlink
 make reinstall         # Uninstall then install
+make publish           # Pack tarball into stage/publish/ and publish it to npm
 make test-integration  # Run integration tests (bob test-integration)
 ```
 
@@ -426,6 +431,7 @@ Applies to: `test/**/*.js`, `test-integration/**/*.js`
 ```text
 test/
   module1.js          # Tests for lib/module1.js
+  module1-fuzz.js     # Property-based tests (fast-check) for lib/module1.js
   module2.js          # Tests for lib/module2.js
   util.js             # Tests for lib/util.js
 
@@ -681,6 +687,86 @@ describe("mymodule - methodname", function () {
 });
 ```
 
+### Property-Based Testing (fast-check)
+
+Every project must have at least one property-based test using [fast-check](https://fast-check.dev/).
+
+A property test states a rule that must hold for every input. fast-check then generates hundreds of inputs, including edge cases such as empty strings, unusual Unicode, and extreme numbers. When a property fails, fast-check shrinks the input down to the smallest reproducible counterexample.
+
+Property-based tests also satisfy the [OpenSSF Scorecard Fuzzing check](https://github.com/ossf/scorecard/blob/main/docs/checks.md#fuzzing), which detects a static import of `fast-check` in a `.js` file.
+
+#### Requirements
+
+- Add `fast-check` to `devDependencies`
+- Put property tests in `test/<module>-fuzz.js`, alongside the example-based tests in `test/<module>.js`
+- Use a static import: `import fc from "fast-check";`. Scorecard does not detect a dynamic `import()`, or files with `.mjs` or `.cjs` extensions.
+- Treat property tests as unit tests: no filesystem or network calls
+
+#### What to Assert
+
+Write a property wherever a function accepts broad input and its rule can be stated in one sentence:
+
+| Property type   | Rule                                                                                                  | Example                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Round-trip      | Undoing an operation returns the original input                                                       | `parse(serialise(x))` deep-equals `x`; reversing text twice returns the original        |
+| Invariant       | A characteristic of the output is always preserved                                                    | Sorting keeps the length and the elements; output is always well-formed Unicode         |
+| Idempotence     | Applying an operation twice gives the same result as applying it once                                 | `normalise(normalise(x))` equals `normalise(x)`                                         |
+| Robustness      | Any input either succeeds or fails in a controlled way, never crashing, hanging, or giving bad output | A config parser returns a result or passes an `Error` to the callback for any string    |
+| Reference model | An optimised implementation agrees with a simple, obviously correct one                               | A custom lookup agrees with `Array.prototype.includes`                                  |
+
+Prioritise robustness properties for code that handles untrusted input, such as configuration files, CLI arguments, and HTTP payloads.
+
+#### What Not to Assert
+
+- Orchestration and I/O, such as CLI wiring, file loading, and network calls. Beyond the mocks, there is no meaningful rule to check.
+- Tautologies that re-implement the function under test, such as asserting that `upper(x)` equals `x.toUpperCase()`
+- Specific input and output cases. Use example-based tests for these.
+
+Property tests complement example-based tests rather than replacing them. Expect a handful per project, not one per function.
+
+#### Property Test Example
+
+```js
+"use strict";
+import fc from "fast-check";
+import referee from "@sinonjs/referee";
+import Message from "../../lib/models/message.js";
+
+describe("message - reverse", function () {
+  it("should return the original text when reversed twice", function () {
+    fc.assert(
+      fc.property(fc.string(), function (text) {
+        const message = new Message(text);
+        message.reverse();
+        message.reverse();
+        referee.assert.equals(message.getText(), text);
+      })
+    );
+  });
+
+  it("should produce well-formed unicode when text contains any grapheme", function () {
+    fc.assert(
+      fc.property(fc.string({ unit: "grapheme" }), function (text) {
+        const message = new Message(text);
+        message.reverse();
+        referee.assert.isTrue(message.getText().isWellFormed());
+      })
+    );
+  });
+});
+```
+
+#### Reproducing Failures
+
+When a property fails, fast-check reports the counterexample along with a `seed` and `path`. Use them to replay the exact failure while debugging:
+
+```js
+fc.assert(property, { seed: 1234567890, path: "0:1:2" });
+```
+
+- Remove the `seed` and `path` once the bug is fixed. Committed tests should keep generating fresh inputs.
+- Keep the default number of runs (100). If a property is slow, lower `numRuns` instead of deleting the test.
+
 ### Coverage
 
 #### Generate Coverage Report
@@ -720,13 +806,44 @@ make test-integration  # Integration tests
 
 All tests must pass before merging.
 
+## Packaging and Publishing
+
+### Package Contents
+
+The `files` allowlist in `package.json` is the single source of truth for what is published to npm. npm always includes `package.json`, `README.md`, and `LICENSE` in addition to the allowlist.
+
+- Add any new runtime directory or file (e.g. `lib/`, `bin/`, `conf/`) to `files`, otherwise it will be missing from the published package
+- Do not add a `.npmignore` file
+- Check the package contents with `npm pack --dry-run` after changing `files`
+
+### Release Flow
+
+1. Run one of the Release workflows (or `make release-major`, `make release-minor`, `make release-patch`), which uses RTK to bump the version and push a version tag
+2. The tag triggers the Publish workflow, which runs three jobs:
+   - `build`: runs `make publish` to pack the tarball and publish that exact tarball to npm using trusted publishing, which also attaches npm provenance
+   - `release`: creates a GitHub Release for the tag, with the tarball attached and auto-generated release notes
+   - `provenance`: generates SLSA provenance for the tarball and uploads `<package>-<version>.tgz.intoto.jsonl` to the GitHub Release
+
+The tarball on npm, the tarball on the GitHub Release, and the hash recorded in the SLSA provenance are the same bytes.
+
+If the `release` or `provenance` job fails, the package is already on npm. Re-run the failed jobs rather than publishing again.
+
+### Verifying Provenance
+
+```bash
+# Verify npm registry signatures and provenance of installed dependencies
+npm audit signatures
+
+# Verify a GitHub Release tarball against its SLSA provenance
+slsa-verifier verify-artifact <package>-<version>.tgz \
+  --provenance-path <package>-<version>.tgz.intoto.jsonl \
+  --source-uri github.com/cliffano/health \
+  --source-tag <tag>
+```
+
 ## Documentation
 
-- `README.md` is the entry point: overview, installation, usage, and links to extra documents
-- Extra documents beyond `README.md` live under `docs/` as Markdown files, e.g. `docs/conf-<topic>.md`, and are linked from `README.md`
-- Screenshots and other images live under `screenshots/`, never under `docs/`, and are referenced with relative paths, e.g. `![HTML report](screenshots/report-html.png)` from `README.md` or `../screenshots/report-html.png` from `docs/`
-- All Markdown files must pass `make lint` (markdownlint via `mdl`)
-- API documentation is generated with JSDoc via `make doc`
+- Documentation is generated with JSDoc via `make doc`
 - Generated outputs live under `.bob/`
 
 Common generated subdirectories under `.bob/`:
@@ -751,7 +868,7 @@ The Makefile (Suntory) orchestrates standard build targets, with `make ci` runni
 - lint              # 4. Static analysis (eslint)
 - test              # 5. Unit tests (mocha)
 - coverage          # 6. Coverage reports (c8)
-- complexity        # 7. Complexity analysis
+- complexity        # 7. Complexity analysis (eslint)
 - doc               # 8. Generate documentation (jsdoc)
 - package           # 9. Build distribution
 - reinstall         # 10. Clean install from package
@@ -759,7 +876,7 @@ The Makefile (Suntory) orchestrates standard build targets, with `make ci` runni
 
 All steps must pass before code is merged. Developers should run `make ci` locally before pushing to ensure the CI pipeline will pass.
 
-After the code is merged, the CI pipeline will run as GitHub CI workflow.
+The same pipeline runs in the GitHub CI workflow on every push and pull request.
 
 ### Common Commit Message Patterns
 
@@ -774,11 +891,11 @@ Use clear, imperative commit messages:
 
 This repository defines the following workflows under `.github/workflows/`:
 
-- **CI** (`ci-workflow.yaml`): Trigger: `push`, `pull_request`, and manual `workflow_dispatch`. Purpose: Runs the full quality pipeline (`bob build`) across a Node.js version matrix (usually LTS versions), publishes coverage to Coveralls, and publishes generated docs to GitHub Pages.
+- **CI** (`ci-workflow.yaml`): Trigger: `push`, `pull_request`, and manual `workflow_dispatch`. Purpose: Runs `make deps` and `make ci` across a Node.js version matrix (usually LTS versions). Coverage is uploaded to Coveralls from the first matrix job only, avoiding the Coveralls closed build error. Generated docs are published to GitHub Pages from the first matrix job only, except on pull requests, avoiding concurrent gh-pages pushes. A final `CI` job reports the overall result (see [Required Status Check](#required-status-check)).
 
 - **CodeQL** (`codeql-analysis.yml`): Trigger: `push` to `main`, `pull_request` targeting `main`, and weekly scheduled run (`cron`). Purpose: Performs GitHub CodeQL static security analysis for JavaScript and uploads code scanning results.
 
-- **Publish** (`publish-workflow.yaml`): Trigger: `push` of any Git tag. Purpose: Builds and installs the package, then publishes it using `bob publish` via npm's trusted publishing (no stored token required).
+- **Publish** (`publish-workflow.yaml`): Trigger: `push` of any Git tag. Purpose: Publishes the package to npm via trusted publishing (no stored token required), creates a GitHub Release with the package tarball, and attaches SLSA provenance (see [Release Flow](#release-flow)).
 
 - **Release Major** (`release-major-workflow.yaml`): Trigger: Manual `workflow_dispatch`. Purpose: Creates a major release via `cliffano/release-action` (`release_type: major`).
 
@@ -786,4 +903,49 @@ This repository defines the following workflows under `.github/workflows/`:
 
 - **Release Patch** (`release-patch-workflow.yaml`): Trigger: Manual `workflow_dispatch`. Purpose: Creates a patch release via `cliffano/release-action` (`release_type: patch`).
 
-- **Upgrade Deps** (`upgrade-deps-workflow.yaml`): Trigger: Manual `workflow_dispatch`. Purpose: Upgrades dependencies using `bob updep build`, commits dependency updates, and pushes changes back to the current branch.
+- **Upgrade Deps** (`upgrade-deps-workflow.yaml`): Trigger: Manual `workflow_dispatch`. Purpose: Upgrades dependencies and refreshes `package-lock.json` using `bob updep build`, commits dependency updates, and pushes changes back to the current branch.
+
+### Required Status Check
+
+The CI workflow ends with a job named `CI`, which depends on all other CI jobs and fails if any of them did not succeed. It is the single status check to require in branch protection, so the required check does not change when the Node.js version matrix changes.
+
+- Do not rename the `CI` job
+- When adding a new job to the CI workflow, add it to the `needs` list of the `CI` job
+- Keep `if: always()` on the `CI` job, otherwise a failed dependency skips it and GitHub treats a skipped required check as passing
+
+### Workflow Conventions
+
+Follow these conventions when adding or changing workflows:
+
+- **GitHub-specific logic goes in workflows, generic logic goes in Makefile targets.** For example, `npm pack` and `npm publish` live in the `make publish` target, while creating a GitHub Release lives in the Publish workflow. Workflows should call Makefile targets rather than duplicate build commands.
+- **Least-privilege permissions.** Set `permissions: contents: read` at the top level of every workflow, and grant write permissions (e.g. `contents: write`, `id-token: write`) only on the jobs that need them. Avoid giving write permissions to jobs that install or run third-party dependencies.
+- **Pin actions to commit SHAs.** Reference every action by its full commit SHA with the version as a comment, e.g. `actions/checkout@<sha> # v7.0.1`. Dependabot understands this format and keeps both the SHA and the comment up to date. The only exception is `slsa-framework/slsa-github-generator`, which must be referenced by version tag because it rejects commit SHA references.
+- **Install dependencies with `npm ci`.** Workflow steps must install from the lockfile with `npm ci` and run tools such as Bob with `npm exec --no -- <tool>`. The OpenSSF Scorecard Pinned-Dependencies check counts every `npm install` in a workflow, including `npm install -g <pkg>@<version>`, as an unpinned dependency.
+- **Keep the Publish workflow detectable.** The OpenSSF Scorecard Packaging check looks for an `actions/setup-node` step with `registry-url: https://registry.npmjs.org` and a `run` step whose text matches `npm.*publish`. The publish step calls `make publish`, so keep the shell comment mentioning `npm publish` in that `run` step.
+- **Runners.** Use `ubuntu-slim` for lightweight jobs (e.g. status checks, releases) and the full Ubuntu runner for builds. Custom runner labels are declared in `.github/actionlint.yaml` so that actionlint does not flag them.
+
+## Repository Governance
+
+The `.github/` directory contains the following governance files:
+
+- **`CODEOWNERS`**: Defines the default code owners, who are automatically requested to review pull requests.
+- **`SECURITY.md`**: Defines the security policy. Vulnerabilities must be reported privately through GitHub's private vulnerability reporting, never through public issues, pull requests, or discussions. Do not include details of an unfixed vulnerability in commit messages, issues, or pull request descriptions.
+- **`dependabot.yml`**: Configures weekly Dependabot updates for npm and GitHub Actions dependencies. Minor and patch updates are grouped into a single pull request per group, while major updates arrive as individual pull requests and should be reviewed for breaking changes.
+- **`actionlint.yaml`**: Configures actionlint, mainly to declare the custom runner labels used by the workflows.
+
+## Supply Chain Security
+
+This project follows practices measured by the [OpenSSF Scorecard](https://github.com/ossf/scorecard). Do not remove or weaken them without a deliberate decision:
+
+| Practice                                             | Scorecard check                |
+| ---------------------------------------------------- | ------------------------------ |
+| Top-level read-only and job-level write permissions  | Token-Permissions              |
+| Actions pinned to commit SHAs                        | Pinned-Dependencies            |
+| `npm ci` (never `npm install`) in workflow steps     | Pinned-Dependencies            |
+| Dependabot configuration                             | Dependency-Update-Tool         |
+| `SECURITY.md` policy                                 | Security-Policy                |
+| CodeQL analysis                                      | SAST                           |
+| SLSA provenance on GitHub Releases                   | Signed-Releases                |
+| fast-check property-based tests                      | Fuzzing                        |
+| `CODEOWNERS` and the required `CI` status check      | Code-Review, Branch-Protection |
+| Publish workflow `run` step mentioning `npm publish` | Packaging                      |

@@ -4,7 +4,7 @@
 ################################################################
 
 # Suntory info
-SUNTORY_VERSION = 1.12.0
+SUNTORY_VERSION = 1.16.0
 
 UPDATE_GH_ID = cliffano
 UPDATE_MAKEFILE = suntory
@@ -28,7 +28,7 @@ $(info Building node.js package using Suntory with user configurations...)
 $(info - Package name = ${PACKAGE_NAME})
 $(info - Author = ${AUTHOR})
 
-export PATH := node_modules/bin:$(PATH)
+export PATH := node_modules/.bin:$(PATH)
 
 ################################################################
 # Base targets
@@ -43,16 +43,16 @@ stage:
 
 # Remove all temporary (staged, generated, cached) files
 clean:
-	bob clean
+	rm -rf .bob/
 
 ################################################################
 # Dependencies targets
 
-# Retrieve the Node.js package dependencies
+# Install the Node.js package dependencies, including Bob, exactly as locked in package-lock.json
 deps:
 	$(call deps_extra)
-	npm install -g bob@5.3.0
-	bob dep
+	$(call run_hook,x-pre-deps)
+	npm ci
 
 deps-extra-apt:
 	apt-get update
@@ -60,34 +60,34 @@ deps-extra-apt:
 	$(call run_hook,x-post-deps-extra-apt)
 
 deps-upgrade:
-	bob updep
+	npm exec --no -- bob updep
 
 rmdeps:
-	bob rmdep
+	rm -rf node_modules/
 
 ################################################################
 # Formatting targets
 
 style:
-	bob style
+	npm exec --no -- bob style
 	$(call run_hook,x-post-style)
 
 ################################################################
 # Testing targets
 
 lint: stage
-	bob lint
+	npm exec --no -- bob lint
 	mdl -r ~MD013,~MD029 $(shell find . -path ./stage -prune -o -path ./node_modules -prune -o -name "CHANGELOG.md" -prune -o -name "*.md" -print)
 	$(call run_hook,x-post-lint)
 
 complexity: stage
-	bob complexity
+	npm exec --no -- bob complexity
 
 test:
-	MOCHA_OPTIONS="--timeout 5000" bob test
+	MOCHA_OPTIONS="--timeout 5000" npm exec --no -- bob test
 
 test-integration:
-	MOCHA_OPTIONS="--timeout 5000" bob test-integration
+	MOCHA_OPTIONS="--timeout 5000" npm exec --no -- bob test-integration
 
 test-examples:
 	mkdir -p stage/test-examples/
@@ -97,30 +97,34 @@ test-examples:
 	done
 
 coverage:
-	MOCHA_OPTIONS="--timeout 5000" bob coverage
+	MOCHA_OPTIONS="--timeout 5000" npm exec --no -- bob coverage
 
 ################################################################
 # Packaging, installation, and publishing targets
 
 package:
-	bob package
+	npm exec --no -- bob package
 
 install: package
 	npm link .
 
 uninstall:
-	npm unlink -g
+	npm unlink -g $(PACKAGE_NAME)
 
 reinstall: uninstall install
 
+# Pack the package tarball into stage/publish/ and publish that exact tarball
 publish:
-	npm publish
+	rm -rf stage/publish/
+	mkdir -p stage/publish/
+	npm pack --pack-destination stage/publish/
+	npm publish stage/publish/*.tgz
 
 ################################################################
 # Documentation targets
 
 doc: stage
-	bob doc
+	npm exec --no -- bob doc
 
 ################################################################
 # MAKE IT SO - Utility Makefile functions and targets

@@ -4,11 +4,12 @@
 
 <!-- BEGIN:BADGES -->
 [![Build Status](https://github.com/cliffano/health/workflows/CI/badge.svg)](https://github.com/cliffano/health/actions?query=workflow%3ACI)
-[![Dependencies Status](https://img.shields.io/librariesio/release/npm/health)](https://libraries.io/npm/health)
 [![Code Scanning Status](https://github.com/cliffano/health/workflows/CodeQL/badge.svg)](https://github.com/cliffano/health/actions?query=workflow%3ACodeQL)
 [![Coverage Status](https://coveralls.io/repos/github/cliffano/health/badge.svg?branch=main)](https://coveralls.io/r/cliffano/health?branch=main)
-[![Security Status](https://snyk.io/test/github/cliffano/health/badge.svg)](https://snyk.io/test/github/cliffano/health)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cliffano/health/badge)](https://scorecard.dev/viewer/?uri=github.com/cliffano/health)
 [![Published Version](https://img.shields.io/npm/v/health.svg)](https://www.npmjs.com/package/health)
+[![Dependencies Status](https://img.shields.io/badge/dependencies-npmgraph-blue)](https://npmgraph.js.org/?q=health#color=outdated)
+[![Security Status](https://snyk.io/test/github/cliffano/health/badge.svg)](https://snyk.io/test/github/cliffano/health)
 <!-- END:BADGES -->
 
 # Health
@@ -363,7 +364,7 @@ Each failure is reported with the dotted path of the mismatching field, e.g. `he
 <!-- BEGIN:BUILD_REPORTS -->
 Build reports:
 
-* [Code complexity report](https://cliffano.github.io/health/complexity/plato/index.html)
+* [Code complexity report](https://cliffano.github.io/health/complexity/eslint.txt)
 * [Unit tests report](https://cliffano.github.io/health/test/mocha.txt)
 * [Test coverage report](https://cliffano.github.io/health/coverage/c8/index.html)
 * [Integration tests report](https://cliffano.github.io/health/test-integration/cmdt.txt)
