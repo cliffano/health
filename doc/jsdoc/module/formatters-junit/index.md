@@ -7,7 +7,7 @@ description: "JUnit XML report, readable by most CI systems. Mapping: each expec
 
 # formatters/junit
 
-<SourceLink href="/source/formatters/junit-js/#L12" label="junit.js:12" />
+<SourceLink href="/health/doc/jsdoc/source/formatters/junit-js/#L12" label="junit.js:12" />
 
 JUnit XML report, readable by most CI systems.
 
@@ -19,7 +19,7 @@ Mapping: each expectation file is a testsuite and each check a testcase. A fail 
 
 <MemberHeading id="format" depth="3" name="format" sig="format(reports: Array, opts?: Object): String" />
 
-<MemberMeta sourceHref="/source/formatters/junit-js/#L104" sourceLabel="junit.js:104" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/formatters/junit-js/#L104" sourceLabel="junit.js:104" />
 
 Format check reports as JUnit XML.
 

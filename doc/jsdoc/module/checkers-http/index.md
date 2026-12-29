@@ -7,7 +7,7 @@ description: HTTP/HTTPS checker, built on the core http and https modules.
 
 # checkers/http
 
-<SourceLink href="/source/checkers/http-js/#L7" label="http.js:7" />
+<SourceLink href="/health/doc/jsdoc/source/checkers/http-js/#L7" label="http.js:7" />
 
 HTTP/HTTPS checker, built on the core http and https modules.
 
@@ -17,7 +17,7 @@ HTTP/HTTPS checker, built on the core http and https modules.
 
 <MemberHeading id="check" depth="3" name="check" sig="check(req: Object, cb: function)" />
 
-<MemberMeta sourceHref="/source/checkers/http-js/#L115" sourceLabel="http.js:115" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/checkers/http-js/#L115" sourceLabel="http.js:115" />
 
 Perform an HTTP/HTTPS request, following redirects, and capture everything verifiable about the final response.
 

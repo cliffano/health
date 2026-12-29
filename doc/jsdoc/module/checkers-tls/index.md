@@ -7,7 +7,7 @@ description: "TLS checker, built on the core tls module. Works against any TLS p
 
 # checkers/tls
 
-<SourceLink href="/source/checkers/tls-js/#L11" label="tls.js:11" />
+<SourceLink href="/health/doc/jsdoc/source/checkers/tls-js/#L11" label="tls.js:11" />
 
 TLS checker, built on the core tls module. Works against any TLS port (HTTPS, SMTPS, IMAPS, LDAPS, databases, ...).
 
@@ -19,7 +19,7 @@ TLS checker, built on the core tls module. Works against any TLS port (HTTPS, SM
 
 <MemberHeading id="check" depth="3" name="check" sig="check(req: Object, cb: function)" />
 
-<MemberMeta sourceHref="/source/checkers/tls-js/#L53" sourceLabel="tls.js:53" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/checkers/tls-js/#L53" sourceLabel="tls.js:53" />
 
 Open a TLS connection and capture handshake and certificate details.
 

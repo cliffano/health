@@ -7,7 +7,7 @@ description: TCP checker, built on the core net module. Opens a connection, opti
 
 # checkers/tcp
 
-<SourceLink href="/source/checkers/tcp-js/#L8" label="tcp.js:8" />
+<SourceLink href="/health/doc/jsdoc/source/checkers/tcp-js/#L8" label="tcp.js:8" />
 
 TCP checker, built on the core net module. Opens a connection, optionally sends a payload, and captures whatever the server sends back.
 
@@ -17,7 +17,7 @@ TCP checker, built on the core net module. Opens a connection, optionally sends 
 
 <MemberHeading id="check" depth="3" name="check" sig="check(req: Object, cb: function)" />
 
-<MemberMeta sourceHref="/source/checkers/tcp-js/#L28" sourceLabel="tcp.js:28" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/checkers/tcp-js/#L28" sourceLabel="tcp.js:28" />
 
 Connect to a TCP port and capture the response.
 

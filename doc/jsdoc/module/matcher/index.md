@@ -7,7 +7,7 @@ description: "Expectation matcher. An expected value can be: a scalar: strict eq
 
 # matcher
 
-<SourceLink href="/source/matcher-js/#L18" label="matcher.js:18" />
+<SourceLink href="/health/doc/jsdoc/source/matcher-js/#L18" label="matcher.js:18" />
 
 Expectation matcher.
 
@@ -36,7 +36,7 @@ Supported operators: `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$contains`, `$
 ): Array"
 />
 
-<MemberMeta sourceHref="/source/matcher-js/#L176" sourceLabel="matcher.js:176" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/matcher-js/#L176" sourceLabel="matcher.js:176" />
 
 Match an actual value against an expected value.
 

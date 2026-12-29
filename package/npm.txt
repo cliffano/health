@@ -1,7 +1,7 @@
 npm notice
 npm notice 📦  health@1.0.0-pre.0
 npm notice Tarball Contents
-npm notice 34.1kB AGENTS.md
+npm notice 36.3kB AGENTS.md
 npm notice 3.5kB CHANGELOG.md
 npm notice 1.1kB LICENSE
 npm notice 8.7kB Makefile
@@ -50,10 +50,10 @@ npm notice Tarball Details
 npm notice name: health
 npm notice version: 1.0.0-pre.0
 npm notice filename: health-1.0.0-pre.0.tgz
-npm notice package size: 170.3 kB
-npm notice unpacked size: 306.0 kB
-npm notice shasum: 877ab527eb2209403ba69e9b0d309132fc57d039
-npm notice integrity: sha512-GhrGwaJ0yxF47[...]yt9X71Bv835mg==
+npm notice package size: 170.9 kB
+npm notice unpacked size: 308.1 kB
+npm notice shasum: bc32a4e0ed9011ade89006b556c7aba742c1ad0e
+npm notice integrity: sha512-LU44lM2StRUL8[...]uUYhzxoEqGDtw==
 npm notice total files: 45
 npm notice
 health-1.0.0-pre.0.tgz

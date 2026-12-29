@@ -7,7 +7,7 @@ description: "UDP checker, built on the core dgram module. UDP is connectionless
 
 # checkers/udp
 
-<SourceLink href="/source/checkers/udp-js/#L11" label="udp.js:11" />
+<SourceLink href="/health/doc/jsdoc/source/checkers/udp-js/#L11" label="udp.js:11" />
 
 UDP checker, built on the core dgram module.
 
@@ -19,7 +19,7 @@ UDP is connectionless: no response may mean the service is down, the packet was 
 
 <MemberHeading id="check" depth="3" name="check" sig="check(req: Object, cb: function)" />
 
-<MemberMeta sourceHref="/source/checkers/udp-js/#L30" sourceLabel="udp.js:30" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/checkers/udp-js/#L30" sourceLabel="udp.js:30" />
 
 Send a datagram and wait for a response.
 

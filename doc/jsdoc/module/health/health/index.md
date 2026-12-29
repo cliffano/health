@@ -7,7 +7,7 @@ description: Constructor for initialising Health.
 
 # Health
 
-<SourceLink href="/source/health-js/#L127" label="health.js:127" />
+<SourceLink href="/health/doc/jsdoc/source/health-js/#L127" label="health.js:127" />
 
 Constructor for initialising Health.
 
@@ -27,7 +27,7 @@ Constructor for initialising Health.
 
 <MemberHeading id="init" depth="3" name="init" sig="init(cb: function)" />
 
-<MemberMeta sourceHref="/source/health-js/#L138" sourceLabel="health.js:138" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/health-js/#L138" sourceLabel="health.js:138" />
 
 Create a sample health.yaml expectation file in the current working directory. An existing health.yaml is never overwritten.
 
@@ -37,7 +37,7 @@ Create a sample health.yaml expectation file in the current working directory. A
 
 <MemberHeading id="check" depth="3" name="check" sig="check(check: Object, cb: function)" />
 
-<MemberMeta sourceHref="/source/health-js/#L174" sourceLabel="health.js:174" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/health-js/#L174" sourceLabel="health.js:174" />
 
 Run a single check definition. A protocol failure (connection refused, timeout, ...) is reported as a result with error status, not as an error.
 
@@ -59,7 +59,7 @@ Result status is one of:
 
 <MemberHeading id="checkfile" depth="3" name="checkFile" sig="checkFile(file: String, cb: function)" />
 
-<MemberMeta sourceHref="/source/health-js/#L233" sourceLabel="health.js:233" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/health-js/#L233" sourceLabel="health.js:233" />
 
 Run every check in the `checks` array of a YAML expectation file, in parallel.
 
@@ -70,7 +70,7 @@ Run every check in the `checks` array of a YAML expectation file, in parallel.
 
 <MemberHeading id="checkfiles" depth="3" name="checkFiles" sig="checkFiles(files: Array, cb: function)" />
 
-<MemberMeta sourceHref="/source/health-js/#L260" sourceLabel="health.js:260" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/health-js/#L260" sourceLabel="health.js:260" />
 
 Run multiple YAML expectation files, one after another. An error in one file (unreadable, invalid YAML, unknown protocol) is recorded against that file and does not stop the remaining files.
 

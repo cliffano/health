@@ -4,7 +4,7 @@ kind: index
 description: Health verifies networking protocol responses against YAML expectation files.
 ---
 
-![Avatar](/_assets/avatar.3ffc8b55.jpg)
+![Avatar](/health/doc/jsdoc/_assets/avatar.3ffc8b55.jpg)
 
 [![Build Status](https://github.com/cliffano/health/workflows/CI/badge.svg)](https://github.com/cliffano/health/actions?query=workflow%3ACI) [![Code Scanning Status](https://github.com/cliffano/health/workflows/CodeQL/badge.svg)](https://github.com/cliffano/health/actions?query=workflow%3ACodeQL) [![Coverage Status](https://coveralls.io/repos/github/cliffano/health/badge.svg?branch=main)](https://coveralls.io/r/cliffano/health?branch=main) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cliffano/health/badge)](https://scorecard.dev/viewer/?uri=github.com/cliffano/health) [![Published Version](https://img.shields.io/npm/v/health.svg)](https://www.npmjs.com/package/health) [![Dependencies Status](https://img.shields.io/badge/dependencies-npmgraph-blue)](https://npmgraph.js.org/?q=health#color=outdated) [![Security Status](https://snyk.io/test/github/cliffano/health/badge.svg)](https://snyk.io/test/github/cliffano/health)
 
@@ -260,7 +260,7 @@ A single self-contained page, meant to be shared with people or attached to CI r
 health check --format html --output report.html health.yaml
 ```
 
-![HTML report](/_assets/report-html.db901a54.png)
+![HTML report](/health/doc/jsdoc/_assets/report-html.db901a54.png)
 
 - An overall banner and per-status counts at the top, then every expectation file with each check's status, protocol, response time, failures, and warnings.
 - Each status has an icon and a label as well as a colour, so the report doesn't rely on colour alone.

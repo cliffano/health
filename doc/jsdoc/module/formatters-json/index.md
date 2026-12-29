@@ -7,7 +7,7 @@ description: Machine readable JSON report.
 
 # formatters/json
 
-<SourceLink href="/source/formatters/json-js/#L7" label="json.js:7" />
+<SourceLink href="/health/doc/jsdoc/source/formatters/json-js/#L7" label="json.js:7" />
 
 Machine readable JSON report.
 
@@ -17,7 +17,7 @@ Machine readable JSON report.
 
 <MemberHeading id="format" depth="3" name="format" sig="format(reports: Array, opts?: Object): String" />
 
-<MemberMeta sourceHref="/source/formatters/json-js/#L17" sourceLabel="json.js:17" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/formatters/json-js/#L17" sourceLabel="json.js:17" />
 
 Format check reports as JSON.
 

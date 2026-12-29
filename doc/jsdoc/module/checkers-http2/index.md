@@ -7,7 +7,7 @@ description: HTTP/2 checker, built on the core http2 module. Supports https:// (
 
 # checkers/http2
 
-<SourceLink href="/source/checkers/http2-js/#L8" label="http2.js:8" />
+<SourceLink href="/health/doc/jsdoc/source/checkers/http2-js/#L8" label="http2.js:8" />
 
 HTTP/2 checker, built on the core http2 module. Supports https\:// (h2 over TLS, negotiated via ALPN) and http\:// (plaintext h2c).
 
@@ -17,7 +17,7 @@ HTTP/2 checker, built on the core http2 module. Supports https\:// (h2 over TLS,
 
 <MemberHeading id="check" depth="3" name="check" sig="check(req: Object, cb: function)" />
 
-<MemberMeta sourceHref="/source/checkers/http2-js/#L27" sourceLabel="http2.js:27" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/checkers/http2-js/#L27" sourceLabel="http2.js:27" />
 
 Perform an HTTP/2 request and capture the response.
 

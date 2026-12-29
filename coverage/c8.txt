@@ -1,4 +1,4 @@
-test | /home/runner/work/health/health/node_modules/mocha/bin/mocha.js --colors --reporter spec --recursive test/
+test | /home/runner/work/health/health/node_modules/mocha/bin/mocha.js --colors --reporter /home/runner/work/health/health/node_modules/mochawesome --reporter-options consoleReporter=spec,reportDir=.bob/test/mocha,reportFilename=index,json=false,quiet=true --recursive test/
 
 [0m[0m
 [0m  dns - check[0m
@@ -243,7 +243,7 @@ test | /home/runner/work/health/health/node_modules/mocha/bin/mocha.js --colors 
   [32m  [32m✔[39m[0m[90m should return undefined when no payload is specified[0m
 
 
-[92m [0m[32m 167 passing[0m[90m (241ms)[0m
+[92m [0m[32m 167 passing[0m[90m (165ms)[0m
 
 SUCCESS | exit code 0
 ----------------|---------|----------|---------|---------|-------------------

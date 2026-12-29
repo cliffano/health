@@ -7,7 +7,7 @@ description: "Self-contained HTML report: inline styles, no scripts or external 
 
 # formatters/html
 
-<SourceLink href="/source/formatters/html-js/#L12" label="html.js:12" />
+<SourceLink href="/health/doc/jsdoc/source/formatters/html-js/#L12" label="html.js:12" />
 
 Self-contained HTML report: inline styles, no scripts or external assets, so it can be opened offline, attached to CI runs, and printed.
 
@@ -19,7 +19,7 @@ Green means pass, yellow means warning (neither passed nor failed), and red mean
 
 <MemberHeading id="format" depth="3" name="format" sig="format(reports: Array, opts?: Object): String" />
 
-<MemberMeta sourceHref="/source/formatters/html-js/#L256" sourceLabel="html.js:256" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/formatters/html-js/#L256" sourceLabel="html.js:256" />
 
 Format check reports as a self-contained HTML page.
 

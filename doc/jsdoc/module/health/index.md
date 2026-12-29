@@ -7,7 +7,7 @@ description: Health verifies networking protocol responses against YAML expectat
 
 # health
 
-<SourceLink href="/source/health-js/#L8" label="health.js:8" />
+<SourceLink href="/health/doc/jsdoc/source/health-js/#L8" label="health.js:8" />
 
 Health verifies networking protocol responses against YAML expectation files.
 
@@ -17,7 +17,7 @@ Health verifies networking protocol responses against YAML expectation files.
 
 <MemberHeading id="health" depth="3" name="Health" sig="Health" />
 
-<MemberMeta sourceHref="/source/health-js/#L127" sourceLabel="health.js:127" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/health-js/#L127" sourceLabel="health.js:127" />
 
 Constructor for initialising Health.
 

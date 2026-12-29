@@ -7,7 +7,7 @@ description: WebSocket checker, built on the global WebSocket client (Node.js >=
 
 # checkers/websocket
 
-<SourceLink href="/source/checkers/websocket-js/#L9" label="websocket.js:9" />
+<SourceLink href="/health/doc/jsdoc/source/checkers/websocket-js/#L9" label="websocket.js:9" />
 
 WebSocket checker, built on the global WebSocket client (Node.js >= 22). Opens a connection, optionally sends a payload, and captures the first message received.
 
@@ -17,7 +17,7 @@ WebSocket checker, built on the global WebSocket client (Node.js >= 22). Opens a
 
 <MemberHeading id="check" depth="3" name="check" sig="check(req: Object, cb: function)" />
 
-<MemberMeta sourceHref="/source/checkers/websocket-js/#L25" sourceLabel="websocket.js:25" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/checkers/websocket-js/#L25" sourceLabel="websocket.js:25" />
 
 Open a WebSocket connection and capture the first message.
 

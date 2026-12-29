@@ -7,7 +7,7 @@ description: Health command line interface.
 
 # cli
 
-<SourceLink href="/source/cli-js/#L7" label="cli.js:7" />
+<SourceLink href="/health/doc/jsdoc/source/cli-js/#L7" label="cli.js:7" />
 
 Health command line interface.
 
@@ -17,6 +17,6 @@ Health command line interface.
 
 <MemberHeading id="exec" depth="3" name="exec" sig="exec()" />
 
-<MemberMeta sourceHref="/source/cli-js/#L122" sourceLabel="cli.js:122" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/cli-js/#L122" sourceLabel="cli.js:122" />
 
 Execute Health CLI.

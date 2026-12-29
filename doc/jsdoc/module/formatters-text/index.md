@@ -7,7 +7,7 @@ description: Human readable text report, the default CLI format.
 
 # formatters/text
 
-<SourceLink href="/source/formatters/text-js/#L7" label="text.js:7" />
+<SourceLink href="/health/doc/jsdoc/source/formatters/text-js/#L7" label="text.js:7" />
 
 Human readable text report, the default CLI format.
 
@@ -17,7 +17,7 @@ Human readable text report, the default CLI format.
 
 <MemberHeading id="format" depth="3" name="format" sig="format(reports: Array, opts?: Object): String" />
 
-<MemberMeta sourceHref="/source/formatters/text-js/#L71" sourceLabel="text.js:71" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/formatters/text-js/#L71" sourceLabel="text.js:71" />
 
 Format check reports as human readable text.
 

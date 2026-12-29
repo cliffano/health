@@ -7,7 +7,7 @@ description: "NTP (SNTP) checker, built on the core dgram module. Clock offset a
 
 # checkers/ntp
 
-<SourceLink href="/source/checkers/ntp-js/#L12" label="ntp.js:12" />
+<SourceLink href="/health/doc/jsdoc/source/checkers/ntp-js/#L12" label="ntp.js:12" />
 
 NTP (SNTP) checker, built on the core dgram module.
 
@@ -22,7 +22,7 @@ Clock offset and round-trip delay are computed per RFC 4330:
 
 <MemberHeading id="check" depth="3" name="check" sig="check(req: Object, cb: function)" />
 
-<MemberMeta sourceHref="/source/checkers/ntp-js/#L95" sourceLabel="ntp.js:95" />
+<MemberMeta sourceHref="/health/doc/jsdoc/source/checkers/ntp-js/#L95" sourceLabel="ntp.js:95" />
 
 Query an NTP server.
 
